@@ -8,7 +8,7 @@ Hur man väljer en extern disk för backup: SSD eller hårddisk (HDD), 2 TB elle
 
 | Fil | Vad den är |
 |---|---|
-| [index.html](https://kentlundgren.github.io/Data/backup/index.html) | Sidan: beslutshjälp med fyra frågor, tabell över 2 TB- och 4 TB-diskar hos Netonnet med pris per TB, kalkylator för hur stor disk som behövs, och källor |
+| [index.html](https://kentlundgren.github.io/Data/backup/index.html) | Sidan: beslutshjälp med fyra frågor, tabell över 2 TB- och 4 TB-diskar hos Netonnet med pris per TB, kalkylator för hur stor disk som behövs, en kort översikt över mina diskar (Tabell 4), en guide för att kopiera en hel disk med robocopy, och källor |
 | [index.css](https://github.com/kentlundgren/Data/blob/main/backup/index.css) | Utseende (mörkt tema, sidram med brödsmulor, hörnlänkar och versionsrad) |
 | [index.js](https://github.com/kentlundgren/Data/blob/main/backup/index.js) | Interaktivitet: beslutshjälp, kalkylator, förklaringsrutor och rutan om teknik. Priserna ligger i konstanten `PRISER` |
 | [val-av-backupdisk_261206.md](https://github.com/kentlundgren/Data/blob/main/backup/val-av-backupdisk_261206.md) | Den längre texten bakom sidan: SSD mot hårddisk, Data Rescue Service, vad man gör när en disk krånglar, och källor |

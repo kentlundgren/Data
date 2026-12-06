@@ -13,6 +13,7 @@
 
   Historik:
     2026-12-06  Version 1.0: skapad.
+    UPPDATERING 2026-12-06: ingen kodändring; Tabell 4 och kopieringsguiden är statisk HTML. Version 1.1 (delas med index.html).
 */
 
 document.addEventListener("DOMContentLoaded", function () {

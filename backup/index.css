@@ -105,6 +105,12 @@ code {
   background: var(--surface-2); padding: 0.1rem 0.35rem; border-radius: 4px;
   font-size: 0.9em; word-break: break-word;
 }
+pre.kommando {
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 0.85em;
+  background: var(--surface-2); padding: 0.8rem 1rem; border-radius: 8px;
+  overflow-x: auto; white-space: pre; margin: 0.5rem 0 0.9rem;
+}
+pre.kommando code { background: none; padding: 0; word-break: normal; }
 .formula {
   margin-top: 1.25rem; text-align: center; font-weight: 600; color: var(--accent);
   background: rgba(56, 189, 248, 0.08); border: 1px dashed rgba(56, 189, 248, 0.35);

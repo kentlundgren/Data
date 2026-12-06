@@ -21,6 +21,8 @@
 
   Historik:
     2026-12-06  Version 1.0: sidan skapades.
+    UPPDATERING 2026-12-06: länkar till Netonnet-produkter, "Mina diskar i korthet" (Tabell 4)
+                och "Så kopierar du en hel disk" (#kopiera). Version 1.1.
 -->
 <html lang="sv">
 <head>
@@ -71,6 +73,10 @@
       <span id="t-rescue">Data Rescue Service: en tjänst som följer med vissa Seagate-diskar och ger ett försök att rädda data i ett labb om disken går sönder. Ingen garanti. Se villkoren i källförteckningen.</span>
       <span id="t-krtb">Kr per TB: priset delat med antal TB. Gör det möjligt att jämföra diskar av olika storlek.</span>
       <span id="t-marginal">Marginalpris: vad varje extra TB kostar när du går från en storlek till nästa, alltså prisskillnaden delat med skillnaden i TB.</span>
+      <span id="t-robocopy">Robocopy: ett kommando i Windows som kopierar mappar och filer. Det hoppar över filer som inte går att läsa, skriver en logg och kan köras om för att fortsätta en avbruten kopiering.</span>
+      <span id="t-gpt">GPT och MBR: två sätt att dela in en disk i partitioner. MBR klarar diskar upp till 2 TB. GPT behövs för att använda en större disk fullt ut.</span>
+      <span id="t-ntfs">NTFS: Windows vanliga filsystem. Det klarar stora filer och stora diskar, till skillnad från FAT32.</span>
+      <span id="t-micro">USB typ A till micro-B: kabeln med en plan, rektangulär kontakt i datorn och en bredare, tvådelad kontakt i disken. Den används av många mindre portabla hårddiskar, till exempel WD Elements och Toshiba Canvio Ready.</span>
       <span id="t-retention">Bevarandetid: hur länge en SSD kan ligga utan ström innan data riskerar att försvinna. Flashminne tappar laddning över tid, och förlusten går snabbare vid värme.</span>
     </div>
 
@@ -195,14 +201,14 @@
           </thead>
           <tbody>
             <tr><td>2 TB</td><td>Toshiba Canvio Ready 2.5</td><td>HDD</td><td>1 499 kr</td><td>750</td><td>USB 3.2, upp till 5 Gbit/s</td></tr>
-            <tr><td>2 TB</td><td>WD Elements Portable</td><td>HDD</td><td>1 549 kr</td><td>775</td><td>USB 3.0, två års garanti</td></tr>
+            <tr><td>2 TB</td><td><a href="https://www.netonnet.se/art/dator-surfplatta/datortillbehor/lagring/portabel-extern-harddisk/wd-elements-portable-2tb/243797.8912/" target="_blank" rel="noopener">WD Elements Portable</a></td><td>HDD</td><td>1 549 kr</td><td>775</td><td>USB 3.0, två års garanti</td></tr>
             <tr><td>2 TB</td><td>Toshiba Canvio Flex</td><td>HDD</td><td>1 599 kr</td><td>800</td><td>Fungerar med mobil och surfplatta</td></tr>
             <tr><td>2 TB</td><td>Seagate Expansion Portable</td><td>HDD</td><td>1 629 kr</td><td>815</td><td>USB 3.0, <button type="button" class="term" data-tip="t-rescue" aria-describedby="t-rescue">Data Rescue Service</button> ingår i garantin</td></tr>
             <tr><td>2 TB</td><td>WD My Passport USB-C</td><td>HDD</td><td>1 999 kr</td><td>1 000</td><td>USB-C, Acronis backupprogram</td></tr>
             <tr><td>2 TB</td><td>Seagate Game Drive (PlayStation)</td><td>SSD</td><td>2 990 kr</td><td>1 495</td><td>Licensierad för PlayStation, inte kontrollerad för dator</td></tr>
             <tr><td>2 TB</td><td>Kingston XS1000</td><td>SSD</td><td>3 490 kr</td><td>1 745</td><td>Upp till 1 050 MB/s</td></tr>
             <tr><td>2 TB</td><td>Kingston XS1000R</td><td>SSD</td><td>3 799 kr</td><td>1 900</td><td>Skillnaden mot XS1000 är inte undersökt</td></tr>
-            <tr><td>4 TB</td><td>Toshiba Canvio Ready 2.5</td><td>HDD</td><td>2 199 kr</td><td>550</td><td>USB 3.2, upp till 5 Gbit/s</td></tr>
+            <tr><td>4 TB</td><td><a href="https://www.netonnet.se/art/dator-surfplatta/datortillbehor/lagring/portabel-extern-harddisk/toshiba-canvio-ready-2-5-4tb-black/1026117.8912/" target="_blank" rel="noopener">Toshiba Canvio Ready 2.5</a></td><td>HDD</td><td>2 199 kr</td><td>550</td><td>USB 3.2, upp till 5 Gbit/s</td></tr>
             <tr><td>4 TB</td><td>Seagate Expansion Portable</td><td>HDD</td><td>2 289 kr</td><td>572</td><td>USB 3.0, Data Rescue Service ingår i garantin</td></tr>
             <tr><td>4 TB</td><td>WD My Passport USB-C</td><td>HDD</td><td>2 899 kr</td><td>725</td><td>USB-C, Acronis backupprogram</td></tr>
           </tbody>
@@ -278,6 +284,65 @@
       </p>
     </section>
 
+    <!-- 5b. Mina diskar i korthet -->
+    <section class="card" aria-labelledby="mina-diskar-rubrik">
+      <h2 id="mina-diskar-rubrik">Mina diskar i korthet</h2>
+      <p>
+        Så här ser mina egna diskar ut, och vad jag har valt att köpa. Jag visar bara typ, storlek och roll:
+        inte vad som ligger på diskarna.
+      </p>
+
+      <p class="tabell-rubrik" id="tabell-4"><strong>Tabell 4.</strong> Mina diskar och den jag köper <a class="tabell-ankare" href="#tabell-4" aria-label="Länk till Tabell 4">#</a></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Disk</th><th>Typ och storlek</th><th>Roll</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Intern, i datorn</td><td>SSD, 1 TB</td><td>Datorns systemdisk, med en kopia av mina filer</td></tr>
+            <tr><td>Intern, extra</td><td>SSD, 2 TB</td><td>Arbetsdisk</td></tr>
+            <tr><td>Extern, äldre</td><td>WD Elements, hårddisk, 2 TB</td><td>Äldre backup. Nästan full.</td></tr>
+            <tr><td>Extern, nyare</td><td>WD Elements, hårddisk, 3 TB</td><td>Har krånglat och ska ersättas. Innehållet kopieras först (<a href="#kopiera">se nedan</a>).</td></tr>
+            <tr><td>Extern, nätansluten</td><td>Samsung D3 Station, hårddisk, 4 TB</td><td>Gammal och opålitlig. Används inte som enda kopia.</td></tr>
+            <tr><td><strong>Köper</strong></td><td><a href="https://www.netonnet.se/art/dator-surfplatta/datortillbehor/lagring/portabel-extern-harddisk/toshiba-canvio-ready-2-5-4tb-black/1026117.8912/" target="_blank" rel="noopener">Toshiba Canvio Ready 2.5, hårddisk, 4 TB</a></td><td>Ny disk för kopian från den krånglande 3 TB-disken. Netonnet 2 199 kr (2026-12-06).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        Jag valde den för att den har samma kabel (<button type="button" class="term" data-tip="t-micro" aria-describedby="t-micro">USB typ A till micro-B</button>)
+        som mina WD Elements, så att jag kan använda befintliga kablar. Gränssnittet är USB 3.2, men för
+        en hårddisk av det här slaget är det i praktiken samma hastighet som USB 3.0: upp till 5 Gbit/s enligt Netonnet.
+        Priset kan ha ändrats: kontrollera i butiken.
+      </p>
+    </section>
+
+    <!-- 5c. Så kopierar du en hel disk -->
+    <section class="card" aria-labelledby="kopiera">
+      <h2 id="kopiera">Så kopierar du en hel disk till en ny</h2>
+      <p>
+        Det här gäller när en disk börjar krångla och innehållet ska över till en ny. Att dra över mapparna i Utforskaren fungerar
+        för en frisk disk, men är inte det bästa för en disk med fel: Utforskaren kan stanna eller hänga sig vid den första filen som
+        inte går att läsa, och den ger ingen logg över vad som missades. Erfarenhetsråd, inte belagda med en källa.
+      </p>
+      <ol class="phases">
+        <li><strong>Koppla in den nya disken och titta på den.</strong> En disk över 2 TB ska vara delad i partitioner enligt <button type="button" class="term" data-tip="t-gpt" aria-describedby="t-gpt">GPT</button> och ha filsystemet <button type="button" class="term" data-tip="t-ntfs" aria-describedby="t-ntfs">NTFS</button>. Annars ryms inte hela disken, eller så klarar den inte stora filer.</li>
+        <li><strong>Kör inte <code>chkdsk</code> på den gamla disken före kopieringen.</strong> En reparation skriver till disken och kan flytta eller ta bort filer.</li>
+        <li><strong>Stäng av vilolägen och rör inga kablar.</strong> En kopiering av ett par TB tar flera timmar, ofta ett halvt dygn.</li>
+        <li><strong>Kopiera med <button type="button" class="term" data-tip="t-robocopy" aria-describedby="t-robocopy">robocopy</button> i stället för att dra i Utforskaren.</strong> Byt ut bokstäverna mot dina egna:
+<pre class="kommando"><code>robocopy F:\ H:\FranF /E /COPY:DAT /DCOPY:DAT /R:1 /W:1 /XD "F:\System Volume Information" "F:\$RECYCLE.BIN" /LOG:kopia.log /TEE</code></pre>
+        Använd inte <code>/MIR</code>: det kan radera filer. Flaggorna betyder: <code>/E</code> tar med undermappar, <code>/R:1 /W:1</code> försöker en gång till efter en sekund och går sedan vidare, <code>/LOG</code> sparar en logg.</li>
+        <li><strong>Avbröts det? Kör samma kommando igen.</strong> Det kopierar då bara det som saknas.</li>
+        <li><strong>Kontrollera efteråt.</strong> Kör kommandot igen med <code>/L</code> (bara lista) och se att inget saknas. Jämför antal filer och storlek, och läs <code>kopia.log</code> efter filer som misslyckades.</li>
+      </ol>
+      <h3 id="klona-rubrik" class="sub">Varför inte klona hela disken?</h3>
+      <p>
+        Att klona en disk (en sektor-för-sektor-kopia) tar med filsystemsfelen. Den behåller också den gamla partitioneringen, som
+        kan vara <button type="button" class="term" data-tip="t-gpt" aria-describedby="t-gpt">MBR</button> och då inte kan använda en större disk fullt ut. För en vanlig disk som svarar är en filkopiering enklare och säkrare.
+        En disk som verkligen håller på att dö är ett särfall: då finns räddningsprogram som läser försiktigt och försöker flera gånger
+        (till exempel <code>ddrescue</code> i Linux). Det har jag inte prövat här.
+      </p>
+    </section>
+
     <!-- 6. Backup är en andra kopia -->
     <section class="card" aria-labelledby="andra-kopia-rubrik">
       <h2 id="andra-kopia-rubrik">En disk är inte en backup</h2>
@@ -340,7 +405,7 @@
 
   <!-- Sidfot (sidram): bara versionsraden. Höj versionen och datumet vid varje ändring av sidan. -->
   <footer class="site-footer">
-    <p class="versionsrad">Version 1.0 · 2026-12-06 · Kent Lundgren</p>
+    <p class="versionsrad">Version 1.1 · 2026-12-06 · Kent Lundgren</p>
   </footer>
 
   <!-- Hörn (sidram): GitHub nere till vänster, teknik nere till höger -->
