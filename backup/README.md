@@ -1,0 +1,25 @@
+# backup
+
+- **Live:** [https://kentlundgren.github.io/Data/backup/](https://kentlundgren.github.io/Data/backup/)
+
+Hur man väljer en extern disk för backup: SSD eller hårddisk (HDD), 2 TB eller 4 TB, och hur stor disk som behövs. Sidan och texten är allmänt hållna. Priserna är exempel från Netonnet (hämtade 2026-12-06) och kan ha ändrats.
+
+## Filer
+
+| Fil | Vad den är |
+|---|---|
+| [index.html](https://kentlundgren.github.io/Data/backup/index.html) | Sidan: beslutshjälp med fyra frågor, tabell över 2 TB- och 4 TB-diskar hos Netonnet med pris per TB, kalkylator för hur stor disk som behövs, och källor |
+| [index.css](https://github.com/kentlundgren/Data/blob/main/backup/index.css) | Utseende (mörkt tema, sidram med brödsmulor, hörnlänkar och versionsrad) |
+| [index.js](https://github.com/kentlundgren/Data/blob/main/backup/index.js) | Interaktivitet: beslutshjälp, kalkylator, förklaringsrutor och rutan om teknik. Priserna ligger i konstanten `PRISER` |
+| [val-av-backupdisk_261206.md](https://github.com/kentlundgren/Data/blob/main/backup/val-av-backupdisk_261206.md) | Den längre texten bakom sidan: SSD mot hårddisk, Data Rescue Service, vad man gör när en disk krånglar, och källor |
+
+## Att tänka på
+
+- Priserna står på två ställen: i Tabell 2 i `index.html` och i konstanten `PRISER` i `index.js`. Ändras ett pris ska båda ändras.
+- Siffrorna är hämtade ur källorna och inte kvalitetssäkrade. Kontrollera mot butiken och källan före köp.
+- Sidan räknar i webbläsaren. Inget som fylls i skickas eller sparas.
+
+## Repo
+
+- GitHub: https://github.com/kentlundgren/Data/tree/main/backup
+- Lokal sökväg: `C:\Users\kentl\OneDrive\AI\Cursor\Data\backup`
