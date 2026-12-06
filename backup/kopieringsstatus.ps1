@@ -1,0 +1,70 @@
+# kopieringsstatus.ps1 - visar hur en kopiering (till exempel med robocopy) gar, i ett PowerShell-fonster.
+# Version 1.0 - 2026-12-06 - Kent Lundgren
+# Filen ar skriven utan a, a och o (bara ASCII) sa att PowerShell 5.1 laser den ratt.
+#
+# VAD DEN GOR
+#   Den LASER bara hur mycket som ar belagt pa mal-disken och vad som star sist i loggen. Den andrar ingenting
+#   och paverkar inte kopieringen. Ctrl+C avslutar visningen, kopieringen fortsatter.
+#
+# SA HAR ANVANDS DEN (en webbsida kan inte starta ett program pa din dator, sa filen maste sparas och koras lokalt)
+#   1. Spara filen, till exempel i Hamtade filer.
+#   2. Oppna PowerShell och skriv (byt E mot mal-diskens bokstav och 700 mot det som ska kopieras, i GiB):
+#        powershell -ExecutionPolicy Bypass -File "$HOME\Downloads\kopieringsstatus.ps1" -Disk E -TotalGiB 700 -Logg "E:\kopia.log"
+#   Utan -TotalGiB visas bara hur mycket som kopierats och farten. Utan -BaselineGiB raknas kopierat fran det att skriptet startades.
+#   Kopierade du redan innan: ange -BaselineGiB med det belagda utrymmet pa mal-disken innan kopieringen startade.
+#
+# HUR DET RAKNAS
+#   Kopierat = belagt utrymme pa mal-disken nu minus belagt utrymme vid start (eller -BaselineGiB). Det ar en uppskattning
+#   och stammer inte om du lagger andra filer pa mal-disken under tiden.
+#   Hastighet = medel over de senaste ca 30 sekunderna. Aterstaende tid = kvarvarande mangd delat med den hastigheten.
+
+param(
+  [Parameter(Mandatory = $true)][string]$Disk,
+  [double]$TotalGiB = 0,
+  [double]$BaselineGiB = -1,
+  [string]$Logg = ''
+)
+
+$Disk = $Disk.TrimEnd(':')
+$v0 = Get-Volume -DriveLetter $Disk
+$baseline = if ($BaselineGiB -ge 0) { $BaselineGiB * 1GB } else { [double]($v0.Size - $v0.SizeRemaining) }
+$total = $TotalGiB * 1GB
+$hist = New-Object System.Collections.Generic.Queue[object]
+
+while ($true) {
+  $v = Get-Volume -DriveLetter $Disk
+  $used = [double]($v.Size - $v.SizeRemaining)
+  $kopierat = $used - $baseline
+  if ($kopierat -lt 0) { $kopierat = 0 }
+  $nu = Get-Date
+  $hist.Enqueue([pscustomobject]@{ T = $nu; B = $kopierat })
+  while ($hist.Count -gt 7) { [void]$hist.Dequeue() }
+  $f = $hist.Peek()
+  $sek = ($nu - $f.T).TotalSeconds
+  $mbs = 0
+  if ($sek -gt 1) { $mbs = ($kopierat - $f.B) / $sek / 1MB }
+  $sista = ''
+  if ($Logg -ne '' -and (Test-Path $Logg)) { $sista = (Get-Content $Logg -Tail 1 -ErrorAction SilentlyContinue) -replace '\s+', ' ' }
+
+  Clear-Host
+  Write-Host "Kopiering till ${Disk}:   $(Get-Date -Format 'HH:mm:ss')"
+  Write-Host ""
+  if ($total -gt 0) {
+    $pct = 100 * $kopierat / $total
+    if ($pct -gt 100) { $pct = 100 }
+    $n = [int]($pct / 2)
+    Write-Host ("[{0}] {1,5:n1} %" -f (('#' * $n) + ('-' * (50 - $n))), $pct)
+    Write-Host ("Kopierat : {0,8:n1} GiB av {1:n1} GiB" -f ($kopierat / 1GB), ($total / 1GB))
+  } else {
+    Write-Host ("Kopierat : {0,8:n1} GiB sedan start" -f ($kopierat / 1GB))
+  }
+  Write-Host ("Hastighet: {0,8:n1} MB/s  (medel senaste ca 30 s)" -f $mbs)
+  if ($total -gt 0 -and $mbs -gt 0.5) {
+    $eta = [TimeSpan]::FromSeconds(($total - $kopierat) / ($mbs * 1MB))
+    Write-Host ("Aterstar : ca {0} h {1} min  (uppskattning)" -f [int]$eta.TotalHours, $eta.Minutes)
+  }
+  if ($mbs -lt 0.5) { Write-Host "OBS: ingen okning just nu. Kan vara en stor fil som skrivs, eller att kopieringen stannat." }
+  if ($sista -ne '') { Write-Host ""; Write-Host "Senaste rad i loggen: $sista" }
+  Write-Host "(Ctrl+C avslutar visningen. Kopieringen fortsatter.)"
+  Start-Sleep 5
+}
