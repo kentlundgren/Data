@@ -11,8 +11,8 @@ Hur man väljer en extern disk för backup: SSD eller hårddisk (HDD), 2 TB elle
 | [index.html](https://kentlundgren.github.io/Data/backup/index.html) | Sidan: beslutshjälp med fyra frågor, tabell över 2 TB- och 4 TB-diskar hos Netonnet med pris per TB, kalkylator för hur stor disk som behövs, en kort översikt över mina diskar (Tabell 4), en guide för att kopiera en hel disk med robocopy, och källor |
 | [index.css](https://github.com/kentlundgren/Data/blob/main/backup/index.css) | Utseende (mörkt tema, sidram med brödsmulor, hörnlänkar och versionsrad) |
 | [index.js](https://github.com/kentlundgren/Data/blob/main/backup/index.js) | Interaktivitet: beslutshjälp, kalkylator, förklaringsrutor och rutan om teknik. Priserna ligger i konstanten `PRISER` |
-| [kopieringsstatus_exempel.png](https://kentlundgren.github.io/Data/backup/kopieringsstatus_exempel.png) | Skärmbild av skriptet under en pågående kopiering (Bild 1 i moment 7, publika och privata sidan) |
-| [kopieringsstatus.ps1](https://github.com/kentlundgren/Data/blob/main/backup/kopieringsstatus.ps1) | PowerShell-skript som visar förlopp, fart och återstående tid för en pågående kopiering (läser bara, ändrar inget). Nedladdningslänk i moment 7 på sidan |
+| [kopieringsstatus_exempel.png](https://kentlundgren.github.io/Data/backup/kopieringsstatus_exempel.png) | Skärmbild av skriptet under en pågående kopiering (Bild 1 i moment 8, publika och privata sidan) |
+| [kopieringsstatus.ps1](https://github.com/kentlundgren/Data/blob/main/backup/kopieringsstatus.ps1) | PowerShell-skript som visar förlopp, fart och återstående tid för en pågående kopiering (läser bara, ändrar inget). Nedladdningslänk i moment 8 på sidan |
 | [val-av-backupdisk_261206.md](https://github.com/kentlundgren/Data/blob/main/backup/val-av-backupdisk_261206.md) | Den längre texten bakom sidan: SSD mot hårddisk, Data Rescue Service, vad man gör när en disk krånglar, och källor |
 
 ## Att tänka på
