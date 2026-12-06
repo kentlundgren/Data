@@ -111,6 +111,9 @@ pre.kommando {
   overflow-x: auto; white-space: pre; margin: 0.5rem 0 0.9rem;
 }
 pre.kommando code { background: none; padding: 0; word-break: normal; }
+figure.bild { margin: 0.6rem 0 0.9rem; }
+figure.bild img { max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: 8px; display: block; }
+figure.bild figcaption { color: var(--muted); font-size: 0.85em; margin-top: 0.35rem; }
 .formula {
   margin-top: 1.25rem; text-align: center; font-weight: 600; color: var(--accent);
   background: rgba(56, 189, 248, 0.08); border: 1px dashed rgba(56, 189, 248, 0.35);

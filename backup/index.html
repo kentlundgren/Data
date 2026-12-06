@@ -21,6 +21,7 @@
 
   Historik:
     2026-12-06  Version 1.0: sidan skapades.
+    UPPDATERING 2026-12-06: Bild 1 (kopieringsstatus_exempel.png) i moment 7. Version 1.7.
     UPPDATERING 2026-12-06: momentnumren i #kopiera är samma som listans siffror (moment 1–9). Version 1.6.
     UPPDATERING 2026-12-06: moment 7: nedladdningsbart statusskript (kopieringsstatus.ps1) och kommando att köra det. Version 1.5.
     UPPDATERING 2026-12-06: kopieringsguiden (#kopiera): hastighetskontroll i moment 4, viktigast först i moment 6, nytt moment 6b (följ kopieringen). Version 1.4.
@@ -343,6 +344,10 @@
         <li><strong>Moment 7. Följ att det verkligen sker.</strong> Vad det är: ett sätt att se att kopian går framåt, eftersom Utforskaren inte visar det direkt. Fönstret med enheter och den nya mappens storlek uppdateras inte av sig själva, så tryck <strong>F5</strong>. Det säkraste måttet är den nya diskens <em>lediga utrymme</em>: det ska minska. Mät det två gånger med en halv minut emellan och dela skillnaden med tiden, så får du MB/s. Loggen (<code>kopia.log</code>) växer också, och sista raden visar vilken fil som kopieras just nu. En fil på flera GB kan stå still en stund i loggen utan att något är fel, men står både loggen och det lediga utrymmet stilla länge är det värt att undersöka.
           <br><strong>Färdigt hjälpmedel:</strong> <a href="kopieringsstatus.ps1" download>kopieringsstatus.ps1</a> visar en förloppsstapel, procent, GiB, MB/s och uppskattad återstående tid. Det <em>läser</em> bara diskens lediga utrymme och loggen och ändrar ingenting. En webbsida kan inte starta ett program på din dator, så spara filen och kör den själv i PowerShell (byt <code>E</code> mot den nya diskens bokstav, <code>700</code> mot antal GiB som ska kopieras och loggens sökväg mot din):
 <pre class="kommando"><code>powershell -ExecutionPolicy Bypass -File "$HOME\Downloads\kopieringsstatus.ps1" -Disk E -TotalGiB 700 -Logg "E:\kopia.log"</code></pre>
+          <figure class="bild" id="bild-kopieringsstatus">
+            <img src="kopieringsstatus_exempel.png" alt="PowerShell-fönster som visar en förloppsstapel på 14,2 procent, 100,7 GiB kopierat av 708,5 GiB, hastighet 34,5 MB/s, återstående tid ca 5 timmar och 1 minut, och senaste raden i loggen" width="520">
+            <figcaption><strong>Bild 1.</strong> Så ser skriptet ut under en pågående kopiering (en stor fotosamling, klockan 20:30): 14,2 %, 100,7 GiB av 708,5 GiB, 34,5 MB/s och ungefär 5 timmar kvar. Återstående tid är en uppskattning från den senaste halvminutens fart.</figcaption>
+          </figure>
           Utan <code>-TotalGiB</code> visas bara kopierad mängd och fart. Kopierat räknas från när du startar skriptet. Kopierade du redan innan, lägg till <code>-BaselineGiB</code> med det upptagna utrymmet på den nya disken före kopieringen. Ctrl+C avslutar visningen, kopieringen fortsätter.</li>
         <li><strong>Moment 8. Avbröts det? Kör samma kommando igen.</strong> Vad det är: återupptagning. Kommandot kopierar då bara det som saknas.</li>
         <li><strong>Moment 9. Kontrollera efteråt.</strong> Vad det är: ett bevis på att kopian är komplett. Kör kommandot igen med <code>/L</code> och se att inget saknas. Jämför antal filer och storlek, och läs <code>kopia.log</code> efter filer som misslyckades.</li>
@@ -474,7 +479,7 @@
 
   <!-- Sidfot (sidram): bara versionsraden. Höj versionen och datumet vid varje ändring av sidan. -->
   <footer class="site-footer">
-    <p class="versionsrad">Version 1.6 · 2026-12-06 · Kent Lundgren</p>
+    <p class="versionsrad">Version 1.7 · 2026-12-06 · Kent Lundgren</p>
   </footer>
 
   <!-- Hörn (sidram): GitHub nere till vänster, teknik nere till höger -->
