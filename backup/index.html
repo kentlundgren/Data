@@ -21,6 +21,7 @@
 
   Historik:
     2026-12-06  Version 1.0: sidan skapades.
+    UPPDATERING 2026-12-06: Tabell 4 uppdaterad (extern SSD, ny Toshiba köpt), avsnitt "Så fungerar en backup.cmd" (#backupcmd). Version 1.3.
     UPPDATERING 2026-12-06: avsnitt "Regelbunden backup" (#regelbunden). Version 1.2.
     UPPDATERING 2026-12-06: länkar till Netonnet-produkter, "Mina diskar i korthet" (Tabell 4)
                 och "Så kopierar du en hel disk" (#kopiera). Version 1.1.
@@ -302,16 +303,16 @@
           </thead>
           <tbody>
             <tr><td>Intern, i datorn</td><td>SSD, 1 TB</td><td>Datorns systemdisk, med en kopia av mina filer</td></tr>
-            <tr><td>Intern, extra</td><td>SSD, 2 TB</td><td>Arbetsdisk</td></tr>
-            <tr><td>Extern, äldre</td><td>WD Elements, hårddisk, 2 TB</td><td>Äldre backup. Nästan full.</td></tr>
+            <tr><td>Extern, via USB</td><td>SSD, 2 TB</td><td>Mina primära dokument. Disken sitter utanför datorn och är ansluten med USB. Det är den som säkerhetskopieras.</td></tr>
+            <tr><td>Extern, äldre</td><td>WD Elements, hårddisk, 2 TB</td><td>Äldre backup. Nästan full. Inte inkopplad just nu.</td></tr>
             <tr><td>Extern, nyare</td><td>WD Elements, hårddisk, 3 TB</td><td>Har krånglat och ska ersättas. Innehållet kopieras först (<a href="#kopiera">se nedan</a>).</td></tr>
             <tr><td>Extern, nätansluten</td><td>Samsung D3 Station, hårddisk, 4 TB</td><td>Gammal och opålitlig. Används inte som enda kopia.</td></tr>
-            <tr><td><strong>Köper</strong></td><td><a href="https://www.netonnet.se/art/dator-surfplatta/datortillbehor/lagring/portabel-extern-harddisk/toshiba-canvio-ready-2-5-4tb-black/1026117.8912/" target="_blank" rel="noopener">Toshiba Canvio Ready 2.5, hårddisk, 4 TB</a></td><td>Ny disk för kopian från den krånglande 3 TB-disken. Netonnet 2 199 kr (2026-12-06).</td></tr>
+            <tr><td><strong>Ny, köpt</strong></td><td><a href="https://www.netonnet.se/art/dator-surfplatta/datortillbehor/lagring/portabel-extern-harddisk/toshiba-canvio-ready-2-5-4tb-black/1026117.8912/" target="_blank" rel="noopener">Toshiba Canvio Ready 2.5, hårddisk, 4 TB</a></td><td>Ny disk, inkopplad och tom (NTFS, GPT). Ska ta emot kopian från den krånglande 3 TB-disken och fungera som backupdisk. Netonnet 2 199 kr (2026-12-06).</td></tr>
           </tbody>
         </table>
       </div>
       <p class="note">
-        Jag valde den för att den har samma kabel (<button type="button" class="term" data-tip="t-micro" aria-describedby="t-micro">USB typ A till micro-B</button>)
+        Jag köpte den för att den har samma kabel (<button type="button" class="term" data-tip="t-micro" aria-describedby="t-micro">USB typ A till micro-B</button>)
         som mina WD Elements, så att jag kan använda befintliga kablar. Gränssnittet är USB 3.2, men för
         en hårddisk av det här slaget är det i praktiken samma hastighet som USB 3.0: upp till 5 Gbit/s enligt Netonnet.
         Priset kan ha ändrats: kontrollera i butiken.
@@ -327,14 +328,16 @@
         inte går att läsa, och den ger ingen logg över vad som missades. Erfarenhetsråd, inte belagda med en källa.
       </p>
       <ol class="phases">
-        <li><strong>Koppla in den nya disken och titta på den.</strong> En disk över 2 TB ska vara delad i partitioner enligt <button type="button" class="term" data-tip="t-gpt" aria-describedby="t-gpt">GPT</button> och ha filsystemet <button type="button" class="term" data-tip="t-ntfs" aria-describedby="t-ntfs">NTFS</button>. Annars ryms inte hela disken, eller så klarar den inte stora filer.</li>
-        <li><strong>Kör inte <code>chkdsk</code> på den gamla disken före kopieringen.</strong> En reparation skriver till disken och kan flytta eller ta bort filer.</li>
-        <li><strong>Stäng av vilolägen och rör inga kablar.</strong> En kopiering av ett par TB tar flera timmar, ofta ett halvt dygn.</li>
-        <li><strong>Kopiera med <button type="button" class="term" data-tip="t-robocopy" aria-describedby="t-robocopy">robocopy</button> i stället för att dra i Utforskaren.</strong> Byt ut bokstäverna mot dina egna:
+        <li><strong>Moment 1. Koppla in den nya disken.</strong> Vad det är: Windows ger disken en enhetsbokstav. Notera bokstaven, den behövs i kommandot.</li>
+        <li><strong>Moment 2. Titta på den nya disken innan något kopieras.</strong> Vad det är: en kontroll av att disken är hel och rätt förberedd. En disk över 2 TB ska vara delad i partitioner enligt <button type="button" class="term" data-tip="t-gpt" aria-describedby="t-gpt">GPT</button> och ha filsystemet <button type="button" class="term" data-tip="t-ntfs" aria-describedby="t-ntfs">NTFS</button>, och ha minst lika mycket ledigt utrymme som det som ska kopieras. Annars ryms inte hela disken, eller så klarar den inte stora filer.</li>
+        <li><strong>Moment 3. Kör inte <code>chkdsk</code> på den gamla disken före kopieringen.</strong> Vad det är: ett skydd, inte en handling. En reparation skriver till disken och kan flytta eller ta bort filer.</li>
+        <li><strong>Moment 4. Stäng av vilolägen och rör inga kablar.</strong> Vad det är: förberedelse så att kopieringen inte avbryts. Den tar flera timmar, ofta ett halvt dygn för ett par TB.</li>
+        <li><strong>Moment 5. Provkör med <code>/L</code>.</strong> Vad det är: samma kommando som i nästa moment, men med <code>/L</code> tillagt. Inget kopieras, men listan visar vad som skulle kopieras och om några filer inte går att läsa.</li>
+        <li><strong>Moment 6. Kopiera med <button type="button" class="term" data-tip="t-robocopy" aria-describedby="t-robocopy">robocopy</button> i stället för att dra i Utforskaren.</strong> Byt ut bokstäverna mot dina egna:
 <pre class="kommando"><code>robocopy F:\ H:\FranF /E /COPY:DAT /DCOPY:DAT /R:1 /W:1 /XD "F:\System Volume Information" "F:\$RECYCLE.BIN" /LOG:kopia.log /TEE</code></pre>
-        Använd inte <code>/MIR</code>: det kan radera filer. Flaggorna betyder: <code>/E</code> tar med undermappar, <code>/R:1 /W:1</code> försöker en gång till efter en sekund och går sedan vidare, <code>/LOG</code> sparar en logg.</li>
-        <li><strong>Avbröts det? Kör samma kommando igen.</strong> Det kopierar då bara det som saknas.</li>
-        <li><strong>Kontrollera efteråt.</strong> Kör kommandot igen med <code>/L</code> (bara lista) och se att inget saknas. Jämför antal filer och storlek, och läs <code>kopia.log</code> efter filer som misslyckades.</li>
+        (För provkörningen i moment 5 lägger du till <code>/L</code> sist.) Använd inte <code>/MIR</code>: det kan radera filer. Flaggorna betyder: <code>/E</code> tar med undermappar, <code>/R:1 /W:1</code> försöker en gång till efter en sekund och går sedan vidare, <code>/LOG</code> sparar en logg.</li>
+        <li><strong>Moment 7. Avbröts det? Kör samma kommando igen.</strong> Vad det är: återupptagning. Kommandot kopierar då bara det som saknas.</li>
+        <li><strong>Moment 8. Kontrollera efteråt.</strong> Vad det är: ett bevis på att kopian är komplett. Kör kommandot igen med <code>/L</code> och se att inget saknas. Jämför antal filer och storlek, och läs <code>kopia.log</code> efter filer som misslyckades.</li>
       </ol>
       <h3 id="klona-rubrik" class="sub">Varför inte klona hela disken?</h3>
       <p>
@@ -361,13 +364,43 @@
         Samma kommando kör du nästa gång. Filer som är oförändrade hoppas över, och <code>/LOG+</code> lägger till i samma logg i stället för att skriva över den.</li>
         <li><strong>Prova först med <code>/L</code> </strong> (bara lista). Då ser du vad som skulle kopieras utan att något ändras.</li>
         <li><strong>Använd inte <button type="button" class="term" data-tip="t-mir" aria-describedby="t-mir"><code>/MIR</code></button> som standard.</strong> Utan <code>/MIR</code> tas ingenting bort på backupdisken: en fil som du råkar radera på datorn finns kvar i backupen. Nackdelen är att disken sakta fylls med sådant som du har raderat med flit. Städa då backupdisken för hand då och då.</li>
-        <li><strong>Spara kommandona i en fil</strong> (till exempel <code>backup.cmd</code>, en vanlig textfil med en <code>robocopy</code>-rad per mapp) och dubbelklicka på den varje gång. Då blir det samma sak varje gång, och inget glöms.</li>
+        <li><strong>Spara kommandona i en fil</strong> (till exempel <code>backup.cmd</code>, en vanlig textfil med en <code>robocopy</code>-rad per mapp) och dubbelklicka på den varje gång. Då blir det samma sak varje gång, och inget glöms. Se <a href="#backupcmd">Så fungerar en backup.cmd</a> nedan.</li>
         <li><strong>Säkra äldre versioner ibland.</strong> En kopia som uppdateras ersätter också en fil som har blivit skadad. Gör därför till exempel var tredje månad en ny, daterad mapp (<code>E:\Backup\2026-12-06</code>) som du låter ligga kvar.</li>
         <li><strong>Titta i loggen, och prova att öppna en fil från backupen</strong> någon gång. En backup som aldrig har återlästs är inte kontrollerad.</li>
       </ol>
       <p class="note">
         Är du nöjd med att dra och släppa kan du fortsätta med det för ett fåtal mappar. Fördelen med <code>robocopy</code> är att kopieringen
         blir densamma varje gång, snabb, och att den ger en logg.
+      </p>
+    </section>
+
+    <!-- 5e. backup.cmd -->
+    <section class="card" aria-labelledby="backupcmd">
+      <h2 id="backupcmd">Så fungerar en backup.cmd</h2>
+      <p>
+        En <code>.cmd</code>-fil (en så kallad batchfil) är en vanlig textfil med kommandon som Windows kör i tur och ordning när du
+        dubbelklickar på den. Min <code>backup.cmd</code> gör tre saker: den kontrollerar att källdisken och backupdisken är inkopplade,
+        kör <code>robocopy</code> en gång per mapp, och sparar en logg på backupdisken. Den ligger i en privat mapp, eftersom den
+        innehåller mina mappnamn.
+      </p>
+      <h3 id="backupcmd-hur" class="sub">Hur man gör</h3>
+      <ol class="phases">
+        <li><strong>Koppla in backupdisken</strong> och notera vilken bokstav Windows ger den (den kan ändras mellan gångerna). Ändra bokstaven överst i filen om den är en annan.</li>
+        <li><strong>Provkör först:</strong> öppna en terminal i mappen och skriv <code>backup.cmd prova</code>. Då läggs <code>/L</code> till och inget kopieras. Listan visar exakt vad som skulle kopieras, och en summering per mapp visar antal filer och storlek.</li>
+        <li><strong>Kör på riktigt:</strong> dubbelklicka på filen. Första gången kopieras allt (för mig ungefär 136 GiB i 430 000 filer, några timmar). Nästa gång bara det som är nytt eller ändrat.</li>
+        <li><strong>Läs slutet av loggen.</strong> I summeringen ska kolumnen FAILED vara 0.</li>
+      </ol>
+      <h3 id="backupcmd-effekt" class="sub">Vad som blir effekten</h3>
+      <ul>
+        <li>Backupdisken får en mapp per vald mapp, med samma innehåll, datum och mappstruktur som källan.</li>
+        <li>Oförändrade filer hoppas över, så nästa körning går snabbt.</li>
+        <li>Inget ändras på källdisken. Skriptet läser bara därifrån.</li>
+        <li>Inget raderas på backupdisken. En fil som du raderar på källan finns alltså kvar i backupen, tills du själv städar.</li>
+        <li>En ändrad fil ersätter den gamla versionen i backupen. Vill du kunna gå tillbaka till en äldre version behöver du ibland en daterad mapp (se ovan).</li>
+        <li>Tillfälliga mappar kan lämnas utanför genom att man bara inte tar med dem i skriptet.</li>
+      </ul>
+      <p class="note">
+        Svenska tecken i mappnamn kan göra att <code>cmd</code> tolkar tecknen fel, beroende på hur filen är sparad. Jag har löst det genom att skriva filen utan å, ä och ö och hitta mappen med <code>?</code> som jokertecken (en mapp som heter <code>V?raFiler</code> matchar <code>VåraFiler</code>).
       </p>
     </section>
 
@@ -433,7 +466,7 @@
 
   <!-- Sidfot (sidram): bara versionsraden. Höj versionen och datumet vid varje ändring av sidan. -->
   <footer class="site-footer">
-    <p class="versionsrad">Version 1.2 · 2026-12-06 · Kent Lundgren</p>
+    <p class="versionsrad">Version 1.3 · 2026-12-06 · Kent Lundgren</p>
   </footer>
 
   <!-- Hörn (sidram): GitHub nere till vänster, teknik nere till höger -->
