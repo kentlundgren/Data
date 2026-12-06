@@ -21,6 +21,7 @@
 
   Historik:
     2026-12-06  Version 1.0: sidan skapades.
+    UPPDATERING 2026-12-06: kopieringsguiden (#kopiera): hastighetskontroll i moment 4, viktigast först i moment 6, nytt moment 6b (följ kopieringen). Version 1.4.
     UPPDATERING 2026-12-06: Tabell 4 uppdaterad (extern SSD, ny Toshiba köpt), avsnitt "Så fungerar en backup.cmd" (#backupcmd). Version 1.3.
     UPPDATERING 2026-12-06: avsnitt "Regelbunden backup" (#regelbunden). Version 1.2.
     UPPDATERING 2026-12-06: länkar till Netonnet-produkter, "Mina diskar i korthet" (Tabell 4)
@@ -331,11 +332,13 @@
         <li><strong>Moment 1. Koppla in den nya disken.</strong> Vad det är: Windows ger disken en enhetsbokstav. Notera bokstaven, den behövs i kommandot.</li>
         <li><strong>Moment 2. Titta på den nya disken innan något kopieras.</strong> Vad det är: en kontroll av att disken är hel och rätt förberedd. En disk över 2 TB ska vara delad i partitioner enligt <button type="button" class="term" data-tip="t-gpt" aria-describedby="t-gpt">GPT</button> och ha filsystemet <button type="button" class="term" data-tip="t-ntfs" aria-describedby="t-ntfs">NTFS</button>, och ha minst lika mycket ledigt utrymme som det som ska kopieras. Annars ryms inte hela disken, eller så klarar den inte stora filer.</li>
         <li><strong>Moment 3. Kör inte <code>chkdsk</code> på den gamla disken före kopieringen.</strong> Vad det är: ett skydd, inte en handling. En reparation skriver till disken och kan flytta eller ta bort filer.</li>
-        <li><strong>Moment 4. Stäng av vilolägen och rör inga kablar.</strong> Vad det är: förberedelse så att kopieringen inte avbryts. Den tar flera timmar, ofta ett halvt dygn för ett par TB.</li>
+        <li><strong>Moment 4. Stäng av vilolägen och rör inga kablar.</strong> Vad det är: förberedelse så att kopieringen inte avbryts. Den tar flera timmar, ofta ett halvt dygn för ett par TB. Mät dessutom <strong>skrivhastigheten till den nya disken</strong> innan du startar (till exempel genom att kopiera en fil på någon GB och se hur lång tid det tar). Fick jag bara några få MB/s (en vanlig USB 3-disk ska klara ungefär 100 MB/s) och <em>Loggboken</em> (händelseloggen i Windows) visade många återkommande meddelanden "nytt försök att utföra I/O-åtgärden" (händelse 153) för den nya disken, så hjälpte det att koppla in den i en annan USB-port direkt på datorn. Orsaken var då porten eller kabeln, och inte disken. Det är min erfarenhet, inte belagt med en källa.</li>
         <li><strong>Moment 5. Provkör med <code>/L</code>.</strong> Vad det är: samma kommando som i nästa moment, men med <code>/L</code> tillagt. Inget kopieras, men listan visar vad som skulle kopieras och om några filer inte går att läsa.</li>
         <li><strong>Moment 6. Kopiera med <button type="button" class="term" data-tip="t-robocopy" aria-describedby="t-robocopy">robocopy</button> i stället för att dra i Utforskaren.</strong> Byt ut bokstäverna mot dina egna:
 <pre class="kommando"><code>robocopy F:\ H:\FranF /E /COPY:DAT /DCOPY:DAT /R:1 /W:1 /XD "F:\System Volume Information" "F:\$RECYCLE.BIN" /LOG:kopia.log /TEE</code></pre>
-        (För provkörningen i moment 5 lägger du till <code>/L</code> sist.) Använd inte <code>/MIR</code>: det kan radera filer. Flaggorna betyder: <code>/E</code> tar med undermappar, <code>/R:1 /W:1</code> försöker en gång till efter en sekund och går sedan vidare, <code>/LOG</code> sparar en logg.</li>
+        (För provkörningen i moment 5 lägger du till <code>/L</code> sist.) Använd inte <code>/MIR</code>: det kan radera filer. Flaggorna betyder: <code>/E</code> tar med undermappar, <code>/R:1 /W:1</code> försöker en gång till efter en sekund och går sedan vidare, <code>/LOG</code> sparar en logg.
+        <br><strong>Viktigast först.</strong> Är disken stor och osäker kan du kopiera de viktigaste mapparna först, med ett eget kommando per mapp (till exempel <code>robocopy F:\Foto H:\FranF\Foto /E /COPY:DAT /DCOPY:DAT /R:1 /W:1 /LOG:foto.log</code>), och sedan hela disken med samma kommando som ovan. Det som redan är kopierat hoppas då över. Kopierar du i bakgrunden kan du skriva loggen till en fil i stället för att använda <code>/TEE</code> (som visar texten i fönstret).</li>
+        <li><strong>Moment 6b. Följ att det verkligen sker.</strong> Vad det är: ett sätt att se att kopian går framåt, eftersom Utforskaren inte visar det direkt. Fönstret med enheter och den nya mappens storlek uppdateras inte av sig själva, så tryck <strong>F5</strong>. Det säkraste måttet är den nya diskens <em>lediga utrymme</em>: det ska minska. Mät det två gånger med en halv minut emellan och dela skillnaden med tiden, så får du MB/s. Loggen (<code>kopia.log</code>) växer också, och sista raden visar vilken fil som kopieras just nu. En fil på flera GB kan stå still en stund i loggen utan att något är fel, men står både loggen och det lediga utrymmet stilla länge är det värt att undersöka.</li>
         <li><strong>Moment 7. Avbröts det? Kör samma kommando igen.</strong> Vad det är: återupptagning. Kommandot kopierar då bara det som saknas.</li>
         <li><strong>Moment 8. Kontrollera efteråt.</strong> Vad det är: ett bevis på att kopian är komplett. Kör kommandot igen med <code>/L</code> och se att inget saknas. Jämför antal filer och storlek, och läs <code>kopia.log</code> efter filer som misslyckades.</li>
       </ol>
@@ -466,7 +469,7 @@
 
   <!-- Sidfot (sidram): bara versionsraden. Höj versionen och datumet vid varje ändring av sidan. -->
   <footer class="site-footer">
-    <p class="versionsrad">Version 1.3 · 2026-12-06 · Kent Lundgren</p>
+    <p class="versionsrad">Version 1.4 · 2026-12-06 · Kent Lundgren</p>
   </footer>
 
   <!-- Hörn (sidram): GitHub nere till vänster, teknik nere till höger -->
