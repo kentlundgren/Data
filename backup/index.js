@@ -13,6 +13,7 @@
 
   Historik:
     2026-12-06  Version 1.0: skapad.
+    UPPDATERING 2026-12-06: ingen kodändring. Version 1.6 (delas med index.html).
     UPPDATERING 2026-12-06: ingen kodändring. Version 1.5 (delas med index.html).
     UPPDATERING 2026-12-06: ingen kodändring; kopieringsguiden är statisk HTML. Version 1.4 (delas med index.html).
     UPPDATERING 2026-12-06: ingen kodändring; Tabell 4 och avsnittet "Så fungerar en backup.cmd" är statisk HTML. Version 1.3.
