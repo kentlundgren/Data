@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<!--
+  index.html
+  Publik sida i mappen "backup" i repot Data: hur man väljer en extern disk
+  för backup (SSD eller hårddisk, 2 TB eller 4 TB) och hur stor disk som behövs.
+
+  Innehåll:
+    * Kort svar och en jämförelse mellan hårddisk (HDD) och SSD (Tabell 1).
+    * Beslutshjälp: fyra frågor ger en rekommendation (#beslutshjalp).
+    * Pris per TB för olika storlekar (Tabell 2, #tabell-2).
+    * Kalkylator för hur stor disk som behövs (#kalkylator, Tabell 3).
+    * Backup är en andra kopia, Data Rescue och vad som inte är undersökt.
+
+  Koden är uppdelad i separata filer:
+    - index.html  (struktur och innehåll)
+    - index.css   (utseende)
+    - index.js    (interaktivitet: växlare, beslutshjälp, kalkylator, förklaringar)
+
+  Priserna i Tabell 2 står både här och som konstanten PRISER i index.js.
+  Ändras ett pris ska båda ändras.
+
+  Historik:
+    2026-12-06  Version 1.0: sidan skapades.
+-->
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Välja extern disk för backup: SSD eller hårddisk, 2 TB eller 4 TB</title>
+  <meta name="description" content="Beslutshjälp, jämförelse av pris per TB och en kalkylator för att välja extern disk för backup: SSD eller hårddisk, och hur stor disk som behövs." />
+  <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+
+  <!-- Brödsmulor uppe till vänster (sidram). Pages-roten har ingen startsida, så första ledet går till repot på GitHub. -->
+  <nav class="brodsmulor" aria-label="Brödsmulor">
+    <ol>
+      <li><a href="https://github.com/kentlundgren/Data" target="_blank" rel="noopener">Data (repot på GitHub)</a></li>
+      <li aria-current="page">Välja backupdisk</li>
+    </ol>
+  </nav>
+
+  <header class="site-header">
+    <div class="container">
+      <p class="eyebrow">Data · backup</p>
+      <h1>Välja extern disk för backup: SSD eller hårddisk?</h1>
+      <p class="lead">
+        En allmän guide för den som ska köpa en extern disk till säkerhetskopior. Sidan
+        jämför <button type="button" class="term" data-tip="t-hdd" aria-describedby="t-hdd">hårddisk (HDD)</button>
+        och <button type="button" class="term" data-tip="t-ssd" aria-describedby="t-ssd">SSD</button>,
+        visar pris per <button type="button" class="term" data-tip="t-tb" aria-describedby="t-tb">TB</button>
+        för olika storlekar och räknar ut hur stor disk som behövs.
+      </p>
+      <p class="related">
+        Längre text med källor: <a href="https://github.com/kentlundgren/Data/blob/main/backup/val-av-backupdisk_261206.md" target="_blank" rel="noopener">val-av-backupdisk_261206.md</a>.
+        Priserna är exempel från en svensk näthandlare (Netonnet, hämtade 2026-12-06) och kan ha ändrats.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Förklaringar som visas vid hovring, fokus och tryck. Texten hämtas av index.js. -->
+    <div hidden>
+      <span id="t-hdd">HDD (hårddisk): en disk med roterande skivor och en läshuvud som rör sig. Billig per TB, men mekanisk och känsligare för stötar.</span>
+      <span id="t-ssd">SSD: en disk med flashminne och inga rörliga delar. Tåligare mot stötar och snabbare med många små filer, men dyrare per TB.</span>
+      <span id="t-tb">TB (terabyte): en biljon byte, 1 000 000 000 000. Tillverkare anger storlek så. Windows räknar i stället i GiB, där 1 GiB är 1 073 741 824 byte, och visar det som "GB". En disk på 1 TB visar därför ungefär 931 GB i Utforskaren.</span>
+      <span id="t-gib">GiB: binär enhet, 1 073 741 824 byte. Det är den som Windows Utforskaren visar, men den kallar den GB.</span>
+      <span id="t-jedec">JEDEC: branschorganisation som sätter standarder för minnen, bland annat för hur länge en SSD ska behålla data utan ström.</span>
+      <span id="t-321">3-2-1: en allmänt känd tumregel för backup. Tre kopior av datan, på två olika typer av lagring, varav en kopia på ett annat ställe. Regeln är inte belagd med en källa här.</span>
+      <span id="t-rescue">Data Rescue Service: en tjänst som följer med vissa Seagate-diskar och ger ett försök att rädda data i ett labb om disken går sönder. Ingen garanti. Se villkoren i källförteckningen.</span>
+      <span id="t-krtb">Kr per TB: priset delat med antal TB. Gör det möjligt att jämföra diskar av olika storlek.</span>
+      <span id="t-marginal">Marginalpris: vad varje extra TB kostar när du går från en storlek till nästa, alltså prisskillnaden delat med skillnaden i TB.</span>
+      <span id="t-retention">Bevarandetid: hur länge en SSD kan ligga utan ström innan data riskerar att försvinna. Flashminne tappar laddning över tid, och förlusten går snabbare vid värme.</span>
+    </div>
+
+    <!-- 1. Kort svar -->
+    <section class="card highlight" aria-labelledby="kort-svar-rubrik">
+      <h2 id="kort-svar-rubrik">Kort svar</h2>
+      <ol class="phases">
+        <li><strong>En backup är en andra kopia på en annan disk.</strong> En enda disk skyddar inte mot att just den disken går sönder. Tumregeln <button type="button" class="term" data-tip="t-321" aria-describedby="t-321">3-2-1</button> säger att man bör ha en kopia till på ett annat ställe.</li>
+        <li><strong>SSD</strong> tål stötar och transport bättre. <strong>Hårddisk</strong> är billigare per TB, särskilt över 2 TB (<a href="#tabell-2">Tabell 2</a>).</li>
+        <li><strong>Hur ofta disken kopplas in</strong> och <strong>om den bärs med</strong> avgör mest. <a href="#beslutshjalp">Beslutshjälpen</a> ger en rekommendation, och <a href="#kalkylator">kalkylatorn</a> visar hur stor disk som behövs.</li>
+        <li><strong>Mät datamängden före köpet.</strong> För vanliga filer (dokument, bilder, projekt) räcker ofta 1 TB.</li>
+      </ol>
+    </section>
+
+    <!-- 2. HDD mot SSD -->
+    <section class="card" aria-labelledby="hdd-ssd-rubrik">
+      <h2 id="hdd-ssd-rubrik">Hårddisk mot SSD</h2>
+      <p>
+        <a href="#tabell-1">Tabell 1</a> sammanfattar skillnaderna. En backupdisk som ligger avstängd
+        i en låda är ett särfall: där är SSD inte självklart bättre, eftersom flashminne tappar
+        laddning utan ström.
+      </p>
+
+      <p class="tabell-rubrik" id="tabell-1"><strong>Tabell 1.</strong> Hårddisk och SSD jämförda <a class="tabell-ankare" href="#tabell-1" aria-label="Länk till Tabell 1">#</a></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Egenskap</th><th>Hårddisk (HDD)</th><th>SSD</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Uppbyggnad</th><td>Roterande skivor, rörliga delar</td><td>Flashminne, inga rörliga delar</td></tr>
+            <tr><th scope="row">Stötar och transport</th><td>Känsligare vid fall och vibrationer</td><td>Tål det bättre, och är ljudlös</td></tr>
+            <tr><th scope="row">Många små filer</th><td>Långsammare</td><td>Klart snabbare (allmänt känt, inte mätt här)</td></tr>
+            <tr><th scope="row">Pris per <button type="button" class="term" data-tip="t-krtb" aria-describedby="t-krtb">TB</button></th><td>Lågt, särskilt över 2 TB</td><td>Ungefär 2,5 till 4 gånger högre (<a href="#tabell-2">Tabell 2</a>)</td></tr>
+            <tr><th scope="row">Avstängd i en låda</th><td>Ingen motsvarande siffra hittades. Mekaniska diskar har egna risker (lager, stötar)</td><td>Begränsad <button type="button" class="term" data-tip="t-retention" aria-describedby="t-retention">bevarandetid</button> utan ström (se nedan)</td></tr>
+            <tr><th scope="row">Passar</th><td>Stor volym till lågt pris, disk som står kvar</td><td>Disk som bärs med eller kopplas in ofta</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="ssd-utan-strom-rubrik" class="sub">SSD utan ström</h3>
+      <p>
+        Branschstandarden <button type="button" class="term" data-tip="t-jedec" aria-describedby="t-jedec">JEDEC</button>
+        kräver för vanliga SSD en bevarandetid på 1 år vid 30 °C, mätt på en helt sliten disk. Nya diskar
+        klarar normalt betydligt längre (<a href="https://anandtech.com/print/9248/the-truth-about-ssd-data-retention" target="_blank" rel="noopener">AnandTech 2015</a>, en sekundärkälla).
+        Dell rekommenderar att SSD med data får ström minst var 2,5:e månad
+        (<a href="https://www.dell.com/support/kbdoc/en-ca/000198930/" target="_blank" rel="noopener">Dell u.å.</a>, gäller servrar).
+        Kopplas disken in varje vecka blir risken med SSD liten.
+      </p>
+    </section>
+
+    <!-- 3. Beslutshjälp -->
+    <section class="card" aria-labelledby="beslutshjalp">
+      <h2 id="beslutshjalp">Beslutshjälp: SSD eller hårddisk, och vilken storlek?</h2>
+      <p>
+        Svara på fyra frågor. Rekommendationen följer enkla tumregler som står under resultatet,
+        och bygger på priserna i <a href="#tabell-2">Tabell 2</a>. Den är inte en mätning, och den
+        sparar eller skickar inget.
+      </p>
+      <form class="formgrid" id="beslutsform" onsubmit="return false">
+        <label for="q-frekvens">1. Hur ofta kopplas disken in?</label>
+        <select id="q-frekvens">
+          <option value="vecka">Varje vecka eller oftare</option>
+          <option value="manad" selected>Ungefär en gång i månaden</option>
+          <option value="sallan">Några gånger per år eller mer sällan (ligger i en låda)</option>
+        </select>
+
+        <label for="q-bars">2. Bärs disken med, till exempel i en väska?</label>
+        <select id="q-bars">
+          <option value="ja">Ja, ofta</option>
+          <option value="ibland">Ibland</option>
+          <option value="nej" selected>Nej, den står på ett skrivbord</option>
+        </select>
+
+        <label for="q-data">3. Hur mycket data ska säkras?</label>
+        <select id="q-data">
+          <option value="100">Ungefär 100 GB</option>
+          <option value="300" selected>Ungefär 300 GB</option>
+          <option value="800">Ungefär 800 GB</option>
+          <option value="1500">Ungefär 1,5 TB</option>
+          <option value="3000">Ungefär 3 TB</option>
+        </select>
+
+        <label for="q-budget">4. Hur stor är budgeten?</label>
+        <select id="q-budget">
+          <option value="1500">Upp till 1 500 kr</option>
+          <option value="2500">Upp till 2 500 kr</option>
+          <option value="3500" selected>Upp till 3 500 kr</option>
+          <option value="999999">Över 3 500 kr, eller spelar ingen roll</option>
+        </select>
+      </form>
+
+      <div class="resultat" id="beslut-resultat" aria-live="polite"></div>
+
+      <h3 id="beslut-regler-rubrik" class="sub">Tumreglerna bakom rekommendationen</h3>
+      <ul>
+        <li>Storleken är den minsta vanliga storleken som rymmer <strong>dubbla datamängden plus 20 % marginal</strong> (två versioner och lite växtutrymme). Räkna noggrannare i <a href="#kalkylator">kalkylatorn</a>.</li>
+        <li><strong>SSD-poäng:</strong> bärs ofta +2, bärs ibland +1, kopplas in varje vecka +1, ligger i en låda −1. Två poäng eller mer ger SSD, noll eller lägre ger hårddisk, ett poäng ger båda som rimliga val.</li>
+        <li>Behövs mer än 2 TB blir det hårddisk: i Netonnets kategori finns ingen SSD över 2 TB (<a href="#tabell-2">Tabell 2</a>).</li>
+        <li>Kostar det rekommenderade mer än budgeten visas det billigaste alternativet som får plats, om det finns.</li>
+      </ul>
+    </section>
+
+    <!-- 4. 2 TB mot 4 TB -->
+    <section class="card" aria-labelledby="storlek-rubrik">
+      <h2 id="storlek-rubrik">2 TB eller 4 TB: alternativen hos Netonnet</h2>
+      <p>
+        <a href="#tabell-2">Tabell 2</a> samlar de 2 TB- och 4 TB-diskar som fanns i Netonnets kategorier
+        <a href="https://www.netonnet.se/art/dator-surfplatta/datortillbehor/lagring/portabel-extern-harddisk" target="_blank" rel="noopener">Portabel extern hårddisk</a>
+        och
+        <a href="https://www.netonnet.se/art/dator-surfplatta/datortillbehor/lagring/extern-ssd-harddisk" target="_blank" rel="noopener">Extern SSD-hårddisk</a>
+        2026-12-06. Kategorin för SSD innehåller även mekaniska hårddiskar: Toshiba Canvio Ready är en hårddisk
+        (<a href="https://storage.toshiba.com/consumer-hdd/external/canvio-ready" target="_blank" rel="noopener">Toshiba u.å.</a>),
+        så "SSD" i kategorinamnet säger inte att alla produkter är SSD.
+      </p>
+
+      <p class="tabell-rubrik" id="tabell-2"><strong>Tabell 2.</strong> 2 TB och 4 TB hos Netonnet, sorterat på storlek och pris, 2026-12-06 <a class="tabell-ankare" href="#tabell-2" aria-label="Länk till Tabell 2">#</a></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Storlek</th><th>Produkt</th><th>Typ</th><th>Pris</th><th><button type="button" class="term" data-tip="t-krtb" aria-describedby="t-krtb">Kr per TB</button></th><th>Anmärkning enligt Netonnet</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>2 TB</td><td>Toshiba Canvio Ready 2.5</td><td>HDD</td><td>1 499 kr</td><td>750</td><td>USB 3.2, upp till 5 Gbit/s</td></tr>
+            <tr><td>2 TB</td><td>WD Elements Portable</td><td>HDD</td><td>1 549 kr</td><td>775</td><td>USB 3.0, två års garanti</td></tr>
+            <tr><td>2 TB</td><td>Toshiba Canvio Flex</td><td>HDD</td><td>1 599 kr</td><td>800</td><td>Fungerar med mobil och surfplatta</td></tr>
+            <tr><td>2 TB</td><td>Seagate Expansion Portable</td><td>HDD</td><td>1 629 kr</td><td>815</td><td>USB 3.0, <button type="button" class="term" data-tip="t-rescue" aria-describedby="t-rescue">Data Rescue Service</button> ingår i garantin</td></tr>
+            <tr><td>2 TB</td><td>WD My Passport USB-C</td><td>HDD</td><td>1 999 kr</td><td>1 000</td><td>USB-C, Acronis backupprogram</td></tr>
+            <tr><td>2 TB</td><td>Seagate Game Drive (PlayStation)</td><td>SSD</td><td>2 990 kr</td><td>1 495</td><td>Licensierad för PlayStation, inte kontrollerad för dator</td></tr>
+            <tr><td>2 TB</td><td>Kingston XS1000</td><td>SSD</td><td>3 490 kr</td><td>1 745</td><td>Upp till 1 050 MB/s</td></tr>
+            <tr><td>2 TB</td><td>Kingston XS1000R</td><td>SSD</td><td>3 799 kr</td><td>1 900</td><td>Skillnaden mot XS1000 är inte undersökt</td></tr>
+            <tr><td>4 TB</td><td>Toshiba Canvio Ready 2.5</td><td>HDD</td><td>2 199 kr</td><td>550</td><td>USB 3.2, upp till 5 Gbit/s</td></tr>
+            <tr><td>4 TB</td><td>Seagate Expansion Portable</td><td>HDD</td><td>2 289 kr</td><td>572</td><td>USB 3.0, Data Rescue Service ingår i garantin</td></tr>
+            <tr><td>4 TB</td><td>WD My Passport USB-C</td><td>HDD</td><td>2 899 kr</td><td>725</td><td>USB-C, Acronis backupprogram</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        Priserna är exempel, hämtade från butikens sidor 2026-12-06 och inte kvalitetssäkrade. Kontrollera mot butiken före köp.
+        Ingen SSD på 4 TB hittades i de två kategorierna. Kategorin för portabla hårddiskar visar 29 produkter, och 24 av dem
+        lästes in när tabellen gjordes, så något alternativ kan saknas. Garantitid anges bara för WD Elements i listan. För övriga är den inte
+        kontrollerad. Av storlekarna 1 TB och 5 TB finns också alternativ: 1 TB från 1 199 kr (HDD) och 2 590 kr (SSD), 5 TB HDD från 2 490 kr (WD Elements) och 6 TB HDD 3 899 kr (WD My Passport USB-C).
+      </p>
+
+      <h3 id="marginalpris-rubrik" class="sub">Vad kostar varje extra TB?</h3>
+      <p>
+        <button type="button" class="term" data-tip="t-marginal" aria-describedby="t-marginal">Marginalpriset</button>
+        är prisskillnaden mellan två storlekar delat med skillnaden i TB, räknat på de billigaste alternativen i Netonnets kategorier (<a href="#tabell-2">Tabell 2</a> för 2 TB och 4 TB, och 1 TB-priserna Toshiba Canvio Ready 1 199 kr och Kingston XS1000 2 590 kr):
+      </p>
+      <ul>
+        <li><strong>Hårddisk, 1 TB till 2 TB:</strong> (1 499 − 1 199) / 1 = 300 kr per extra TB.</li>
+        <li><strong>Hårddisk, 2 TB till 4 TB:</strong> (2 199 − 1 499) / 2 = 350 kr per extra TB.</li>
+        <li><strong>SSD, 1 TB till 2 TB:</strong> (3 490 − 2 590) / 1 = 900 kr per extra TB.</li>
+      </ul>
+      <p>
+        Sammanfattning: 4 TB hårddisk (från 2 199 kr) kostar mindre än 2 TB SSD (från 2 990 kr, och 3 490 kr för en Kingston), men en hårddisk
+        ger inte samma tålighet mot stötar. Är datamängden liten behövs 4 TB inte: räkna först i
+        <a href="#kalkylator">kalkylatorn</a>.
+      </p>
+    </section>
+
+    <!-- 5. Kalkylator -->
+    <section class="card" aria-labelledby="kalkylator">
+      <h2 id="kalkylator">Kalkylator: hur stor disk behövs?</h2>
+      <p>
+        Fyll i datamängden så som Utforskaren visar den (storleken i
+        <button type="button" class="term" data-tip="t-gib" aria-describedby="t-gib">GiB</button>, som Windows kallar GB).
+        Kalkylatorn räknar om till diskens storlek i
+        <button type="button" class="term" data-tip="t-tb" aria-describedby="t-tb">TB</button>
+        och jämför med vanliga storlekar. Gula fält fylls i. De andra värdena är antaganden som du kan ändra.
+      </p>
+      <form class="formgrid" id="kalkylform" onsubmit="return false">
+        <label for="k-data">Datamängd nu (GB, som Utforskaren visar)</label>
+        <input type="number" id="k-data" min="0" step="1" value="150" inputmode="decimal" />
+
+        <label for="k-versioner">Antal versioner av datan på disken</label>
+        <input type="number" id="k-versioner" min="1" step="1" value="2" inputmode="numeric" />
+
+        <label for="k-tillvaxt">Tillväxt av datamängden per år (%)</label>
+        <input type="number" id="k-tillvaxt" min="0" step="1" value="10" inputmode="decimal" />
+
+        <label for="k-ar">Antal år disken ska räcka</label>
+        <input type="number" id="k-ar" min="0" step="1" value="3" inputmode="numeric" />
+
+        <label for="k-marginal">Marginal (%)</label>
+        <input type="number" id="k-marginal" min="0" step="1" value="20" inputmode="decimal" />
+      </form>
+
+      <div class="resultat" id="kalk-resultat" aria-live="polite"></div>
+
+      <p class="formula">Behov = datamängd × versioner × (1 + tillväxt)<sup>år</sup> × (1 + marginal)</p>
+
+      <p class="tabell-rubrik" id="tabell-3"><strong>Tabell 3.</strong> Vanliga storlekar mot det beräknade behovet <a class="tabell-ankare" href="#tabell-3" aria-label="Länk till Tabell 3">#</a></p>
+      <div class="table-wrap">
+        <table id="tabell3">
+          <thead>
+            <tr><th>Storlek</th><th>Nästan rymmer (GiB)</th><th>Räcker?</th><th>Hårddisk (HDD)</th><th>SSD</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="note">
+        Rymden är den nominella: TB × 1 000 000 000 000 delat med 1 073 741 824. En formaterad disk har lite mindre.
+        Priserna är exempel ur <a href="#tabell-2">Tabell 2</a>.
+      </p>
+    </section>
+
+    <!-- 6. Backup är en andra kopia -->
+    <section class="card" aria-labelledby="andra-kopia-rubrik">
+      <h2 id="andra-kopia-rubrik">En disk är inte en backup</h2>
+      <p>
+        Datan måste finnas på minst två ställen. Är den externa disken den enda kopian av filer som annars bara ligger
+        på datorn, är det bra. Ligger filerna på datorn <em>och</em> disken är det en backup. En
+        kopia på en andra plats (en annan disk hos någon annan, eller i en molntjänst) skyddar även mot stöld,
+        vattenskada och skadlig kod.
+      </p>
+
+      <h3 id="data-rescue-rubrik" class="sub">Data Rescue Service</h3>
+      <p>
+        <button type="button" class="term" data-tip="t-rescue" aria-describedby="t-rescue">Data Rescue Service</button>
+        är en försäkring och inte en backup. Seagates villkor
+        (<a href="https://www.seagate.com/gb/en/legal/sales-and-promotion/data-recovery/" target="_blank" rel="noopener">Seagate u.å.</a>)
+        säger bland annat att tjänsten är ett försök per disk, att ingen återställning garanteras, att disken skickas till ett
+        labb och att garantin måste gälla. Seagate rekommenderar själv att ha en backup innan en disk skickas in.
+      </p>
+
+      <h3 id="krånglar-rubrik" class="sub">När en disk börjar krångla</h3>
+      <p>Erfarenhetsråd, inte belagda med en källa:</p>
+      <ul>
+        <li>Skriv inget mer till disken, och kör inte <code>chkdsk /F</code> eller formatering innan det viktiga är kopierat. Chkdsk skriver till disken.</li>
+        <li>Prova en annan kabel och en annan USB-port. Det är ofta orsaken hos USB-diskar.</li>
+        <li>Titta i Windows händelselogg (Loggar &gt; System, källorna <code>disk</code> och <code>Ntfs</code>). Upprepade fel tyder på ett verkligt problem.</li>
+        <li>Kopiera det viktiga till en annan disk först, och köp ersättningsdisken därefter.</li>
+      </ul>
+    </section>
+
+    <!-- 7. Inte undersökt -->
+    <section class="card" aria-labelledby="ej-undersokt-rubrik">
+      <h2 id="ej-undersokt-rubrik">Det som inte är undersökt eller verifierat</h2>
+      <ul>
+        <li>Priser hos andra butiker, och Netonnets kategori "Portabel extern hårddisk" i sin helhet.</li>
+        <li>Garantitid för en viss modell i Sverige, och hur länge en viss hårddisk eller SSD håller i praktiken.</li>
+        <li>Stationära externa hårddiskar med egen strömförsörjning, nätverksdiskar (NAS) och molnbackup.</li>
+        <li>Beslutshjälpens poäng och tumregler är förenklingar och inte mätta eller prövade mot en undersökning.</li>
+      </ul>
+    </section>
+
+    <!-- 8. Källor -->
+    <section class="card sources" aria-labelledby="kallor-rubrik">
+      <h2 id="kallor-rubrik">Källor</h2>
+      <p class="note">
+        Alfabetisk lista. Hämtad 2026-12-06. Siffrorna är hämtade ur källorna, inte kvalitetssäkrade, och bör kontrolleras mot
+        källan före användning. Netonnets sidor och Seagates villkor är öppnade i webbläsaren. AnandTech, Dell och Toshiba är lästa
+        via sökresultat och inte i original.
+      </p>
+      <ul class="kallista">
+        <li id="ref-anandtech">AnandTech (2015) <em>The Truth About SSD Data Retention</em>. Tillgänglig: <a href="https://anandtech.com/print/9248/the-truth-about-ssd-data-retention" target="_blank" rel="noopener">https://anandtech.com/print/9248/the-truth-about-ssd-data-retention</a> (Hämtad: 6 december 2026). <em>(Förklarar JEDEC:s krav på bevarandetid för SSD. Sekundärkälla.)</em></li>
+        <li id="ref-dell">Dell (u.å.) <em>PowerEdge: Data Retention Occur with SSD or NVMe Drives Due to Prolonged Power off</em>. Tillgänglig: <a href="https://www.dell.com/support/kbdoc/en-ca/000198930/" target="_blank" rel="noopener">https://www.dell.com/support/kbdoc/en-ca/000198930/</a> (Hämtad: 6 december 2026). <em>(Tillverkarens råd om att ge SSD ström regelbundet. Gäller servrar.)</em></li>
+        <li id="ref-netonnet">Netonnet (2026) <em>Extern SSD-hårddisk</em>. Tillgänglig: <a href="https://www.netonnet.se/art/dator-surfplatta/datortillbehor/lagring/extern-ssd-harddisk" target="_blank" rel="noopener">https://www.netonnet.se/art/dator-surfplatta/datortillbehor/lagring/extern-ssd-harddisk</a> (Hämtad: 6 december 2026). <em>(Produktlista med priser och storlekar för SSD och mekaniska diskar i Tabell 2.)</em></li>
+        <li id="ref-netonnet-hdd">Netonnet (2026) <em>Portabel extern hårddisk</em>. Tillgänglig: <a href="https://www.netonnet.se/art/dator-surfplatta/datortillbehor/lagring/portabel-extern-harddisk" target="_blank" rel="noopener">https://www.netonnet.se/art/dator-surfplatta/datortillbehor/lagring/portabel-extern-harddisk</a> (Hämtad: 6 december 2026). <em>(Produktlista med priser för hårddiskar på 2 TB och 4 TB i Tabell 2.)</em></li>
+        <li id="ref-seagate">Seagate (u.å.) <em>Seagate Data Recovery Services Terms and Conditions</em>. Tillgänglig: <a href="https://www.seagate.com/gb/en/legal/sales-and-promotion/data-recovery/" target="_blank" rel="noopener">https://www.seagate.com/gb/en/legal/sales-and-promotion/data-recovery/</a> (Hämtad: 6 december 2026). <em>(Villkor för Data Rescue: ett försök, ingen garanti, garantin måste gälla.)</em></li>
+        <li id="ref-toshiba">Toshiba (u.å.) <em>Canvio Ready</em>. Tillgänglig: <a href="https://storage.toshiba.com/consumer-hdd/external/canvio-ready" target="_blank" rel="noopener">https://storage.toshiba.com/consumer-hdd/external/canvio-ready</a> (Hämtad: 6 december 2026). <em>(Visar att Canvio Ready är en hårddisk.)</em></li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- Sidfot (sidram): bara versionsraden. Höj versionen och datumet vid varje ändring av sidan. -->
+  <footer class="site-footer">
+    <p class="versionsrad">Version 1.0 · 2026-12-06 · Kent Lundgren</p>
+  </footer>
+
+  <!-- Hörn (sidram): GitHub nere till vänster, teknik nere till höger -->
+  <a class="corner corner-left" href="https://github.com/kentlundgren/Data/tree/main/backup"
+     target="_blank" rel="noopener" aria-label="Visa källkoden på GitHub">{ } GitHub</a>
+  <button type="button" class="corner corner-right" id="techBtn" aria-label="Teknik och metod">&lt;/&gt; teknik</button>
+
+  <div class="modal-overlay" id="techModal" role="dialog" aria-modal="true" aria-labelledby="techTitle">
+    <div class="modal">
+      <button type="button" class="modal-close" id="techClose" aria-label="Stäng">&times;</button>
+      <h2 id="techTitle">Hur den här sidan är byggd</h2>
+      <p>Två delar: tekniken i sidan och metoden bakom innehållet.</p>
+
+      <h3 class="tech-section-title">Tekniken</h3>
+      <div class="tech-grid">
+        <div class="tech-card">
+          <h3>Tre filer, inga ramverk</h3>
+          <p>Ren HTML, CSS och JavaScript i <code>index.html</code>, <code>index.css</code> och <code>index.js</code>. Inga bibliotek och inget byggsteg.</p>
+        </div>
+        <div class="tech-card">
+          <h3>Räknar i webbläsaren</h3>
+          <p>Beslutshjälpen och kalkylatorn räknas i din webbläsare. Inget du fyller i skickas till en server eller sparas.</p>
+        </div>
+        <div class="tech-card">
+          <h3>Priser som konstanter</h3>
+          <p>Priserna i Tabell 2 finns som konstanten <code>PRISER</code> i <code>index.js</code>, så att beslutshjälpen och Tabell 3 använder samma värden som Tabell 2. Ändras ett pris ska båda ställena ändras.</p>
+        </div>
+        <div class="tech-card">
+          <h3>Förklaringar och ankare</h3>
+          <p>Termer förklaras vid hovring, fokus och tryck. Varje rubrik och tabell har ett eget <code>#</code>-ankare som går att länka till.</p>
+        </div>
+      </div>
+
+      <h3 class="tech-section-title">Metoden</h3>
+      <div class="tech-grid">
+        <div class="tech-card">
+          <h3>Priser hämtade ur butiken</h3>
+          <p>Priserna är hämtade från Netonnets produktsidor 2026-12-06. De är exempel, inte kvalitetssäkrade, och ska kontrolleras mot butiken.</p>
+        </div>
+        <div class="tech-card">
+          <h3>Källor markerade efter hur de lästs</h3>
+          <p>Källförteckningen säger vilka källor som är lästa i original och vilka som är lästa via sökresultat.</p>
+        </div>
+        <div class="tech-card">
+          <h3>Tumregler, inte mätningar</h3>
+          <p>Beslutshjälpens poäng och kalkylatorns standardvärden är förenklingar. Det som inte är undersökt står under egen rubrik.</p>
+        </div>
+        <div class="tech-card">
+          <h3>Längre text finns på GitHub</h3>
+          <p>Sidan bygger på en längre text med fler detaljer och källor: <code>val-av-backupdisk_261206.md</code> i samma mapp.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="index.js"></script>
+</body>
+</html>

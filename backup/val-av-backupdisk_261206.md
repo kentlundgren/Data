@@ -63,7 +63,7 @@ Kategorin är [Extern SSD-hårddisk](https://www.netonnet.se/art/dator-surfplatt
 |---|---|---|---|---|
 | Toshiba Canvio Ready 1 TB | **HDD** | 1 TB | 1 199 kr | 1 199 |
 | Toshiba Canvio Ready 2 TB | **HDD** | 2 TB | 1 499 kr | 750 |
-| Toshiba Canvio Ready 4 TB | **HDD** | 4 TB | 2 299 kr | 575 |
+| Toshiba Canvio Ready 4 TB | **HDD** | 4 TB | 2 199 kr | 550 |
 | Kingston XS1000 | SSD | 1 TB | 2 590 kr | 2 590 |
 | Kingston XS1000 | SSD | 2 TB | 3 490 kr | 1 745 |
 | Kingston XS1000R | SSD | 1 TB | 2 590 kr | 2 590 |
