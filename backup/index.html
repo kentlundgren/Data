@@ -21,6 +21,7 @@
 
   Historik:
     2026-12-06  Version 1.0: sidan skapades.
+    UPPDATERING 2026-12-06: avsnitt "Regelbunden backup" (#regelbunden). Version 1.2.
     UPPDATERING 2026-12-06: länkar till Netonnet-produkter, "Mina diskar i korthet" (Tabell 4)
                 och "Så kopierar du en hel disk" (#kopiera). Version 1.1.
 -->
@@ -77,6 +78,7 @@
       <span id="t-gpt">GPT och MBR: två sätt att dela in en disk i partitioner. MBR klarar diskar upp till 2 TB. GPT behövs för att använda en större disk fullt ut.</span>
       <span id="t-ntfs">NTFS: Windows vanliga filsystem. Det klarar stora filer och stora diskar, till skillnad från FAT32.</span>
       <span id="t-micro">USB typ A till micro-B: kabeln med en plan, rektangulär kontakt i datorn och en bredare, tvådelad kontakt i disken. Den används av många mindre portabla hårddiskar, till exempel WD Elements och Toshiba Canvio Ready.</span>
+      <span id="t-mir">/MIR: gör backupmappen identisk med källan, vilket också innebär att filer som saknas i källan raderas i backupen. Är källan tom, skadad eller fel mapp kan hela backupen försvinna. Därför används det bara av den som vet precis vad det gör.</span>
       <span id="t-retention">Bevarandetid: hur länge en SSD kan ligga utan ström innan data riskerar att försvinna. Flashminne tappar laddning över tid, och förlusten går snabbare vid värme.</span>
     </div>
 
@@ -343,6 +345,32 @@
       </p>
     </section>
 
+    <!-- 5d. Regelbunden backup -->
+    <section class="card" aria-labelledby="regelbunden">
+      <h2 id="regelbunden">Regelbunden backup, till exempel varje eller varannan vecka</h2>
+      <p>
+        Att dra över filerna i Utforskaren fungerar, men har två svagheter: man måste komma ihåg vilka mappar som ska med, och
+        Utforskaren kopierar om allt eller frågar om varje fil som redan finns. <code>robocopy</code> kan i stället köras med
+        samma kommando varje gång och kopierar då bara det som är nytt eller ändrat. Det går snabbt, och en backup av några hundra GB
+        tar efter första gången oftast några minuter. Erfarenhetsråd, inte belagda med en källa.
+      </p>
+      <ol class="phases">
+        <li><strong>Skriv ner vilka mappar som ska säkras</strong> (till exempel dokument, bilder och projekt), och ta inte hela disken om den mest innehåller sådant som går att ladda ner igen.</li>
+        <li><strong>Gör en kopia per mapp till backupdisken.</strong> Byt ut sökvägarna mot dina egna:
+<pre class="kommando"><code>robocopy D:\Dokument E:\Backup\Dokument /E /COPY:DAT /DCOPY:DAT /R:2 /W:2 /LOG+:backup.log</code></pre>
+        Samma kommando kör du nästa gång. Filer som är oförändrade hoppas över, och <code>/LOG+</code> lägger till i samma logg i stället för att skriva över den.</li>
+        <li><strong>Prova först med <code>/L</code> </strong> (bara lista). Då ser du vad som skulle kopieras utan att något ändras.</li>
+        <li><strong>Använd inte <button type="button" class="term" data-tip="t-mir" aria-describedby="t-mir"><code>/MIR</code></button> som standard.</strong> Utan <code>/MIR</code> tas ingenting bort på backupdisken: en fil som du råkar radera på datorn finns kvar i backupen. Nackdelen är att disken sakta fylls med sådant som du har raderat med flit. Städa då backupdisken för hand då och då.</li>
+        <li><strong>Spara kommandona i en fil</strong> (till exempel <code>backup.cmd</code>, en vanlig textfil med en <code>robocopy</code>-rad per mapp) och dubbelklicka på den varje gång. Då blir det samma sak varje gång, och inget glöms.</li>
+        <li><strong>Säkra äldre versioner ibland.</strong> En kopia som uppdateras ersätter också en fil som har blivit skadad. Gör därför till exempel var tredje månad en ny, daterad mapp (<code>E:\Backup\2026-12-06</code>) som du låter ligga kvar.</li>
+        <li><strong>Titta i loggen, och prova att öppna en fil från backupen</strong> någon gång. En backup som aldrig har återlästs är inte kontrollerad.</li>
+      </ol>
+      <p class="note">
+        Är du nöjd med att dra och släppa kan du fortsätta med det för ett fåtal mappar. Fördelen med <code>robocopy</code> är att kopieringen
+        blir densamma varje gång, snabb, och att den ger en logg.
+      </p>
+    </section>
+
     <!-- 6. Backup är en andra kopia -->
     <section class="card" aria-labelledby="andra-kopia-rubrik">
       <h2 id="andra-kopia-rubrik">En disk är inte en backup</h2>
@@ -405,7 +433,7 @@
 
   <!-- Sidfot (sidram): bara versionsraden. Höj versionen och datumet vid varje ändring av sidan. -->
   <footer class="site-footer">
-    <p class="versionsrad">Version 1.1 · 2026-12-06 · Kent Lundgren</p>
+    <p class="versionsrad">Version 1.2 · 2026-12-06 · Kent Lundgren</p>
   </footer>
 
   <!-- Hörn (sidram): GitHub nere till vänster, teknik nere till höger -->
