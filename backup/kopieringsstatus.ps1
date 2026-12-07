@@ -1,5 +1,6 @@
 # kopieringsstatus.ps1 - visar hur en kopiering (till exempel med robocopy) gar, i ett PowerShell-fonster.
-# Version 1.1 - 2026-12-07 - Kent Lundgren
+# Version 1.2 - 2026-12-07 - Kent Lundgren
+# UPPDATERING 2026-12-07: visar om rutin A eller rutin B kors, och hur manga kopieringar som pagar.
 # UPPDATERING 2026-12-07: visar rubrik (-Titel) och vilken mapp och fil som kopieras just nu (hamtat ur loggen).
 # Filen ar skriven utan a, a och o (bara ASCII) sa att PowerShell 5.1 laser den ratt.
 #
@@ -51,7 +52,7 @@ while ($true) {
   if ($Logg -ne '' -and (Test-Path $Logg)) { $sista = (Get-Content $Logg -Tail 1 -ErrorAction SilentlyContinue) -replace '\s+', ' '
     $rader = Get-Content $Logg -Tail 300 -ErrorAction SilentlyContinue
     foreach ($r in $rader) {
-      if ($r -match '[A-Za-z]:\\.*\\\s*$') { $mapp = ($r -replace '^\s*\d*\s*', '').Trim() }
+      if ($r -match '[A-Za-z]:\\.*\\\s*$') { $mapp = ($r -replace '^.*?(?=[A-Za-z]:\\)', '').Trim() }
       elseif ($r -match '^\s+(New File|Newer|Older|Changed|Modified)\s+(.+)$') { $fil = $Matches[2].Trim() }
     }
   }
@@ -60,6 +61,24 @@ while ($true) {
   $rubrik = "Kopiering till ${Disk}:"
   if ($Titel -ne '') { $rubrik = $Titel }
   Write-Host "$rubrik   $(Get-Date -Format 'HH:mm:ss')"
+  Write-Host ""
+
+  # Vilken rutin kors? Avgors av hur robocopy startades: hel disk som kalla = B, mal i Backup_av_dokument = A.
+  $a = [char]0x00E4
+  $rc = @(Get-CimInstance Win32_Process -Filter "Name='robocopy.exe'" -ErrorAction SilentlyContinue)
+  if ($rc.Count -eq 0) { Write-Host "INGEN kopiering kors just nu (klar eller stoppad)." -ForegroundColor Yellow }
+  foreach ($p in $rc) {
+    if ($p.CommandLine -match 'robocopy(\.exe)?"?\s+("[^"]+"|\S+)\s+("[^"]+"|\S+)') {
+      $fran = $Matches[2].Trim('"')
+      $till = $Matches[3].Trim('"')
+      if ($fran -match '^[A-Za-z]:\\?$') { $namn = "RUTIN B: r${a}dda en hel disk" }
+      elseif ($till -match 'Backup_av_dokument') { $namn = "RUTIN A: normal backup (var 14:e dag)" }
+      else { $namn = "Annan kopiering (varken rutin A eller B)" }
+      Write-Host $namn -ForegroundColor Cyan
+      Write-Host "  fran $fran  till $till"
+    }
+  }
+  if ($rc.Count -gt 1) { Write-Host "OBS: $($rc.Count) kopieringar kors samtidigt." -ForegroundColor Yellow }
   Write-Host ""
   if ($total -gt 0) {
     $pct = 100 * $kopierat / $total
