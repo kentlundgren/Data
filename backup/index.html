@@ -21,6 +21,7 @@
 
   Historik:
     2026-12-06  Version 1.0: sidan skapades.
+    UPPDATERING 2026-12-07: #kopiera heter B-disk, #regelbunden beskriver A-dag och A-full. Version 3.0.
     UPPDATERING 2026-12-07: A-dag i ett fönster med grön eller röd slutruta. Version 2.9.
     UPPDATERING 2026-12-07: A-dag klar: utfall, mätta tider och bild av slutsammanfattningen. Version 2.8.
     UPPDATERING 2026-12-07: delningslänken för rutinerna leder till #rutiner. Version 2.7.
@@ -434,7 +435,7 @@ Misslyckade             : 0</code></pre>
       </ul>
       <p class="note">
         B-disk visar räddningen av min krånglande disk i december 2026. Hur kopieringen görs står i
-        <a href="#kopiera">Så kopierar du en hel disk till en ny</a>.
+        <a href="#kopiera">B-disk: så kopierar du en hel disk till en ny</a>.
       </p>
     </section>
 
@@ -494,7 +495,8 @@ Misslyckade             : 0</code></pre>
 
     <!-- 5c. Så kopierar du en hel disk -->
     <section class="card" aria-labelledby="kopiera">
-      <h2 id="kopiera">Så kopierar du en hel disk till en ny</h2>
+      <h2 id="kopiera">B-disk: så kopierar du en hel disk till en ny</h2>
+      <p><strong>B-disk</strong> är en av <a href="#rutiner">mina tre rutiner</a>. Den körs vid behov, och stegen nedan kan samlas i filen <a href="https://github.com/kentlundgren/Data/blob/main/backup/kopiera_disk.cmd" target="_blank" rel="noopener">kopiera_disk.cmd</a>.</p>
       <p>
         Det här gäller när en disk börjar krångla och innehållet ska över till en ny. Att dra över mapparna i Utforskaren fungerar
         för en frisk disk, men är inte det bästa för en disk med fel: Utforskaren kan stanna eller hänga sig vid den första filen som
@@ -531,59 +533,47 @@ Misslyckade             : 0</code></pre>
       </p>
     </section>
 
-    <!-- 5d. Regelbunden backup -->
+    <!-- 5d. A-dag och A-full -->
     <section class="card" aria-labelledby="regelbunden">
-      <h2 id="regelbunden">Regelbunden backup, till exempel varje eller varannan vecka</h2>
+      <h2 id="regelbunden">A-dag och A-full: den regelbundna backupen av dokumenten</h2>
       <p>
-        Att dra över filerna i Utforskaren fungerar, men har två svagheter: man måste komma ihåg vilka mappar som ska med, och
-        Utforskaren kopierar om allt eller frågar om varje fil som redan finns. <code>robocopy</code> kan i stället köras med
-        samma kommando varje gång och kopierar då bara det som är nytt eller ändrat. Det går snabbt, och en backup av några hundra GB
-        tar efter första gången oftast några minuter. Erfarenhetsråd, inte belagda med en källa.
+        Jag säkrar mina dokument på två sätt som kompletterar varandra. Båda använder
+        <button type="button" class="term" data-tip="t-robocopy" aria-describedby="t-robocopy">robocopy</button>, ändrar inget i källan
+        och raderar inget på backupdisken. Översikten finns i <a href="#rutiner">tabellen över rutinerna</a>.
       </p>
-      <ol class="phases">
-        <li><strong>Skriv ner vilka mappar som ska säkras</strong> (till exempel dokument, bilder och projekt), och ta inte hela disken om den mest innehåller sådant som går att ladda ner igen.</li>
-        <li><strong>Gör en kopia per mapp till backupdisken.</strong> Byt ut sökvägarna mot dina egna:
-<pre class="kommando"><code>robocopy D:\Dokument E:\Backup\Dokument /E /COPY:DAT /DCOPY:DAT /R:2 /W:2 /LOG+:backup.log</code></pre>
-        Samma kommando kör du nästa gång. Filer som är oförändrade hoppas över, och <code>/LOG+</code> lägger till i samma logg i stället för att skriva över den.</li>
-        <li><strong>Prova först med <code>/L</code> </strong> (bara lista). Då ser du vad som skulle kopieras utan att något ändras.</li>
-        <li><strong>Använd inte <button type="button" class="term" data-tip="t-mir" aria-describedby="t-mir"><code>/MIR</code></button> som standard.</strong> Utan <code>/MIR</code> tas ingenting bort på backupdisken: en fil som du råkar radera på datorn finns kvar i backupen. Nackdelen är att disken sakta fylls med sådant som du har raderat med flit. Städa då backupdisken för hand då och då.</li>
-        <li><strong>Spara kommandona i en fil</strong> (till exempel <code>backup.cmd</code>, en vanlig textfil med en <code>robocopy</code>-rad per mapp) och dubbelklicka på den varje gång. Då blir det samma sak varje gång, och inget glöms. Se <a href="#backupcmd">Så fungerar en backup.cmd</a> nedan.</li>
-        <li><strong>Säkra äldre versioner ibland.</strong> En kopia som uppdateras ersätter också en fil som har blivit skadad. Gör därför till exempel var tredje månad en ny, daterad mapp (<code>E:\Backup\2026-12-06</code>) som du låter ligga kvar.</li>
-        <li><strong>Titta i loggen, och prova att öppna en fil från backupen</strong> någon gång. En backup som aldrig har återlästs är inte kontrollerad.</li>
-      </ol>
+
+      <h3 id="a-dag" class="sub">A-dag: varje dag, bara nytt och ändrat</h3>
+      <ul>
+        <li><strong>Vad som händer:</strong> samma mapp, <code>Backup_av_dokument\aktuell</code>, uppdateras varje dag. Oförändrade filer hoppas över.</li>
+        <li><strong>Hur den startar:</strong> automatiskt kl. 18 (<a href="#schemalagg">så schemaläggs den</a>). Backupdisken ska vara inkopplad.</li>
+        <li><strong>Filen:</strong> <a href="https://github.com/kentlundgren/Data/blob/main/backup/backup_A_dag.cmd" target="_blank" rel="noopener">backup_A_dag.cmd</a>.</li>
+        <li><strong>Hur du vet att det gick bra:</strong> <a href="#a-dag-visning">grön slutruta</a>.</li>
+      </ul>
+
+      <h3 id="a-full" class="sub">A-full: var 14:e dag, allt i en ny datummapp</h3>
+      <ul>
+        <li><strong>Vad som händer:</strong> allt kopieras till <code>Backup_av_dokument\ÅÅMMDD</code>. Tidigare datummappar ligger kvar.</li>
+        <li><strong>Varför den behövs:</strong> i A-dag ersätter en ändrad fil den gamla. Har en fil blivit förstörd utan att jag märkt det finns den äldre versionen kvar i en datummapp.</li>
+        <li><strong>Hur den startar:</strong> för hand. Byt <code>E</code> mot backupdiskens bokstav, och prova gärna först med <code>prova</code> sist, då kopieras inget:
+<pre class="kommando"><code>&amp; "$HOME\Downloads\backup_A_full.cmd" E</code></pre></li>
+        <li><strong>Filen:</strong> <a href="https://github.com/kentlundgren/Data/blob/main/backup/backup_A_full.cmd" target="_blank" rel="noopener">backup_A_full.cmd</a>.</li>
+        <li><strong>Hur du vet att det gick bra:</strong> <a href="#sammanstallning">sammanställningen</a> visar lika många filer och byte i källan och kopian.</li>
+        <li><strong>Tid och plats:</strong> varje gång tar lika mycket plats som hela källan och ungefär lika lång tid som en första A-dag (för mig 69 GB och omkring en och en halv timme). Städa bort gamla datummappar för hand när disken fylls.</li>
+      </ul>
       <p class="note">
-        Är du nöjd med att dra och släppa kan du fortsätta med det för ett fåtal mappar. Fördelen med <code>robocopy</code> är att kopieringen
-        blir densamma varje gång, snabb, och att den ger en logg.
+        Oavsett rutin: öppna någon gång en fil från backupen. En backup som aldrig har återlästs är inte kontrollerad.
+        Råden är erfarenhetsråd, inte belagda med en källa.
       </p>
     </section>
 
     <!-- 5e. backup.cmd -->
     <section class="card" aria-labelledby="backupcmd">
-      <h2 id="backupcmd">Så fungerar en backup.cmd</h2>
+      <h2 id="backupcmd">Att tänka på i en egen .cmd-fil</h2>
       <p>
-        En <code>.cmd</code>-fil (en så kallad batchfil) är en vanlig textfil med kommandon som Windows kör i tur och ordning när du
-        dubbelklickar på den. Min <code>backup.cmd</code> gör tre saker: den kontrollerar att källdisken och backupdisken är inkopplade,
-        kör <code>robocopy</code> en gång per mapp, och sparar en logg på backupdisken. Den ligger i en privat mapp, eftersom den
-        innehåller mina mappnamn.
-      </p>
-      <h3 id="backupcmd-hur" class="sub">Hur man gör</h3>
-      <ol class="phases">
-        <li><strong>Koppla in backupdisken</strong> och notera vilken bokstav Windows ger den (den kan ändras mellan gångerna). Ändra bokstaven överst i filen om den är en annan.</li>
-        <li><strong>Provkör först:</strong> öppna en terminal i mappen och skriv <code>backup.cmd prova</code>. Då läggs <code>/L</code> till och inget kopieras. Listan visar exakt vad som skulle kopieras, och en summering per mapp visar antal filer och storlek.</li>
-        <li><strong>Kör på riktigt:</strong> dubbelklicka på filen. Första gången kopieras allt (för mig ungefär 136 GiB i 430 000 filer, några timmar). Nästa gång bara det som är nytt eller ändrat.</li>
-        <li><strong>Läs slutet av loggen.</strong> I summeringen ska kolumnen FAILED vara 0.</li>
-      </ol>
-      <h3 id="backupcmd-effekt" class="sub">Vad som blir effekten</h3>
-      <ul>
-        <li>Backupdisken får en mapp per vald mapp, med samma innehåll, datum och mappstruktur som källan.</li>
-        <li>Oförändrade filer hoppas över, så nästa körning går snabbt.</li>
-        <li>Inget ändras på källdisken. Skriptet läser bara därifrån.</li>
-        <li>Inget raderas på backupdisken. En fil som du raderar på källan finns alltså kvar i backupen, tills du själv städar.</li>
-        <li>En ändrad fil ersätter den gamla versionen i backupen. Vill du kunna gå tillbaka till en äldre version behöver du ibland en daterad mapp (se ovan).</li>
-        <li>Tillfälliga mappar kan lämnas utanför genom att man bara inte tar med dem i skriptet.</li>
-      </ul>
-      <p class="note">
-        Svenska tecken i mappnamn kan göra att <code>cmd</code> tolkar tecknen fel, beroende på hur filen är sparad. Jag har löst det genom att skriva filen utan å, ä och ö och hitta mappen med <code>?</code> som jokertecken (en mapp som heter <code>V?raFiler</code> matchar <code>VåraFiler</code>).
+        Vad en <code>.cmd</code>-fil är och hur den körs står under <a href="#cmd-filer">Vad är en .cmd-fil?</a>. Två saker har jag lärt mig:
+        svenska tecken i mappnamn kan tolkas fel, så jag skriver filen utan å, ä och ö och hittar mappen med <code>?</code> som jokertecken
+        (<code>V?raFiler</code> matchar <code>VåraFiler</code>). Och <button type="button" class="term" data-tip="t-mir" aria-describedby="t-mir"><code>/MIR</code></button>
+        använder jag inte, eftersom det raderar på backupdisken.
       </p>
     </section>
 
@@ -649,7 +639,7 @@ Misslyckade             : 0</code></pre>
 
   <!-- Sidfot (sidram): bara versionsraden. Höj versionen och datumet vid varje ändring av sidan. -->
   <footer class="site-footer">
-    <p class="versionsrad">Version 2.9 · 2026-12-07 · Kent Lundgren</p>
+    <p class="versionsrad">Version 3.0 · 2026-12-07 · Kent Lundgren</p>
   </footer>
 
   <!-- Hörn (sidram): GitHub nere till vänster, teknik nere till höger -->
