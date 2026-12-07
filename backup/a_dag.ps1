@@ -1,5 +1,5 @@
 ﻿# a_dag.ps1 - rutin A-dag i ett enda fönster: förlopp medan den kör, och en tydlig slutruta.
-# Version 1.0 - 2026-12-07 - Kent Lundgren
+# Version 1.1 - 2026-12-07 - Kent Lundgren
 # Sparad som UTF-8 med BOM, så att PowerShell 5.1 läser å, ä och ö rätt.
 #
 # Kopierar nytt och ändrat från -Kalla till <backupdisk>\Backup_av_dokument\aktuell. Inget raderas (ingen /MIR)
@@ -53,20 +53,40 @@ if ($Prova) {
 New-Item -ItemType Directory -Force "$bas\loggar" | Out-Null
 $logg = "$bas\loggar\$(Get-Date -Format 'yyMMdd_HHmm').log"
 $start = Get-Date
-$arg = "`"$Kalla`" `"$Mal`" /E /COPY:DAT /DCOPY:DT /R:1 /W:1 /NP /NDL /BYTES /UNILOG:`"$logg`""
+$arg = "`"$Kalla`" `"$Mal`" /E /COPY:DAT /DCOPY:DT /R:1 /W:1 /NP /BYTES /UNILOG:`"$logg`""
 $p = Start-Process robocopy -ArgumentList $arg -PassThru -WindowStyle Hidden
 $null = $p.Handle   # behövs för att ExitCode ska gå att läsa
 
+# Förloppet: robocopy loggar varje genomgången mapp med antalet filer i den. Summan jämförs med
+# antalet filer i källan vid förra körningen (sammanstallningar.csv).
+$mappmonster = '^\t(?:\s*New Dir)?\s+(\d+)\t(?:[A-Za-z]:|\\)'
+$forra = 0
+$csv = Join-Path $bas 'sammanstallningar.csv'
+if (Test-Path -LiteralPath $csv) {
+  $rad = Import-Csv $csv -Delimiter ';' | Where-Object { $_.Backup -eq $Mal } | Select-Object -Last 1
+  if ($rad) { $forra = [long]$rad.FilerKalla }
+}
 $monster = '^\s+(New File|Newer|Older|Changed|Modified)\s'
 while (-not $p.HasExited) {
-  $antal = 0
-  if (Test-Path -LiteralPath $logg) { $antal = @(Select-String -LiteralPath $logg -Pattern $monster).Count }
+  $antal = 0; $sedda = [long]0
+  if (Test-Path -LiteralPath $logg) {
+    $antal = @(Select-String -LiteralPath $logg -Pattern $monster).Count
+    foreach ($t in (Select-String -LiteralPath $logg -Pattern $mappmonster)) { $sedda += [long]$t.Matches[0].Groups[1].Value }
+  }
   Clear-Host
   Write-Host ""
   Write-Host "  A-DAG PÅGÅR   daglig backup av nytt och ändrat" -ForegroundColor Cyan
   Write-Host "  Från $Kalla"
   Write-Host "  Till $Mal"
   Write-Host ""
+  if ($forra -gt 0) {
+    $andel = [math]::Min(99, [math]::Floor(100 * $sedda / $forra))
+    $fyllt = [int][math]::Floor($andel * 40 / 100)
+    Write-Host ("  [{0}{1}] {2} %" -f ('#' * $fyllt), ('-' * (40 - $fyllt)), $andel) -ForegroundColor Green
+    Write-Host ("  Genomgångna  : {0:n0} av cirka {1:n0} filer" -f $sedda, $forra)
+  } else {
+    Write-Host ("  Genomgångna  : {0:n0} filer (procent visas från andra körningen)" -f $sedda)
+  }
   Write-Host ("  Tid hittills : {0:mm\:ss}" -f ((Get-Date) - $start))
   Write-Host ("  Kopierade    : {0:n0} nya eller ändrade filer" -f $antal)
   Write-Host ""
