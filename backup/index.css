@@ -252,3 +252,9 @@ a.corner:visited { color: var(--muted); }
 .visa-bild-ruta { display: none; position: absolute; left: 0; top: 100%; z-index: 30; width: min(710px, 80vw); }
 .visa-bild-ruta img { width: 100%; height: auto; border: 1px solid #38bdf8; border-radius: 8px; }
 .visa-bild:hover .visa-bild-ruta, .visa-bild:focus-within .visa-bild-ruta { display: block; }
+
+/* Infällbar bild: stängd från början, krysset följer med när man rullar */
+.falla summary { cursor: pointer; color: var(--accent); padding: .5rem 0; }
+.falla .dolj, .falla[open] .visa { display: none; }
+.falla[open] .dolj { display: inline; }
+.stang-bild { position: sticky; top: .5rem; z-index: 5; display: block; margin: 0 0 .4rem auto; padding: .5rem .9rem; border-radius: 8px; border: 1px solid var(--accent); background: var(--surface); color: var(--text); font: inherit; cursor: pointer; }

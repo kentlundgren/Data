@@ -13,6 +13,7 @@
 
   Historik:
     2026-12-06  Version 1.0: skapad.
+    UPPDATERING 2026-12-07: stäng och öppna infällbara bilder. Version 3.3 (delas med index.html).
     UPPDATERING 2026-12-07: ingen kodändring. Version 3.2 (delas med index.html).
     UPPDATERING 2026-12-07: ingen kodändring. Version 3.1 (delas med index.html).
     UPPDATERING 2026-12-07: ingen kodändring. Version 3.0 (delas med index.html).
@@ -355,3 +356,19 @@ document.querySelectorAll('.kopiera-lank').forEach(function (knapp) {
     navigator.clipboard.writeText(lank).then(function () { klart('Kopierad'); }, function () { klart('Markera länken och kopiera'); });
   });
 });
+
+/* Infällbara bilder: krysset stänger, och en länk till bildens ankare öppnar den. */
+document.querySelectorAll('.stang-bild').forEach(function (knapp) {
+  knapp.addEventListener('click', function () {
+    var falla = knapp.closest('details');
+    falla.open = false;
+    falla.closest('figure').scrollIntoView({ block: 'center' });
+  });
+});
+function oppnaLankadBild() {
+  var mal = location.hash && document.getElementById(location.hash.slice(1));
+  var falla = mal && mal.querySelector('details.falla');
+  if (falla) { falla.open = true; }
+}
+window.addEventListener('hashchange', oppnaLankadBild);
+oppnaLankadBild();

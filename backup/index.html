@@ -21,6 +21,7 @@
 
   Historik:
     2026-12-06  Version 1.0: sidan skapades.
+    UPPDATERING 2026-12-07: Bild 1 är infälld från början och stängs med ett kryss. Version 3.3.
     UPPDATERING 2026-12-07: starta A-dag för hand, förlopp i procent (a_dag.ps1 1.1). Version 3.2.
     UPPDATERING 2026-12-07: Schemaläggaren med Bild 1 och Tabell 7 (jämfört med agentiska flöden). Version 3.1.
     UPPDATERING 2026-12-07: #kopiera heter B-disk, #regelbunden beskriver A-dag och A-full. Version 3.0.
@@ -424,7 +425,11 @@ Misslyckade             : 0</code></pre>
       </ol>
       <figure class="bild" id="bild-schemalaggaren">
         <figcaption><strong>Bild 1.</strong> Aktiviteten Backup A-dag i Schemaläggaren, klockan 18.00 varje dag <a class="tabell-ankare" href="#bild-schemalaggaren" aria-label="Länk till Bild 1">#</a></figcaption>
-        <img src="schemalaggaren_exempel.png" alt="Schemaläggaren i Windows med aktiviteten Backup A-dag, status Redo, utlösare klockan 18.00 varje dag" style="max-width:100%;height:auto" loading="lazy" />
+        <details class="falla">
+          <summary><span class="visa">Visa bilden</span><span class="dolj">Dölj bilden</span></summary>
+          <button type="button" class="stang-bild" aria-label="Stäng bilden">✕ Stäng</button>
+          <img src="schemalaggaren_exempel.png" alt="Schemaläggaren i Windows med aktiviteten Backup A-dag, status Redo, utlösare klockan 18.00 varje dag" style="max-width:100%;height:auto" loading="lazy" />
+        </details>
       </figure>
       <p>
         <strong>Så skapar du en egen:</strong> spara <code>backup_A_dag.cmd</code>, <code>a_dag.ps1</code> och <code>sammanstallning.ps1</code> i samma mapp och ändra raderna
@@ -687,7 +692,7 @@ Misslyckade             : 0</code></pre>
 
   <!-- Sidfot (sidram): bara versionsraden. Höj versionen och datumet vid varje ändring av sidan. -->
   <footer class="site-footer">
-    <p class="versionsrad">Version 3.2 · 2026-12-07 · Kent Lundgren</p>
+    <p class="versionsrad">Version 3.3 · 2026-12-07 · Kent Lundgren</p>
   </footer>
 
   <!-- Hörn (sidram): GitHub nere till vänster, teknik nere till höger -->
