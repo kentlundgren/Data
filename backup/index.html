@@ -21,12 +21,13 @@
 
   Historik:
     2026-12-06  Version 1.0: sidan skapades.
+    UPPDATERING 2026-12-07: Schemaläggaren med Bild 1 och Tabell 7 (jämfört med agentiska flöden). Version 3.1.
     UPPDATERING 2026-12-07: #kopiera heter B-disk, #regelbunden beskriver A-dag och A-full. Version 3.0.
     UPPDATERING 2026-12-07: A-dag i ett fönster med grön eller röd slutruta. Version 2.9.
     UPPDATERING 2026-12-07: A-dag klar: utfall, mätta tider och bild av slutsammanfattningen. Version 2.8.
     UPPDATERING 2026-12-07: delningslänken för rutinerna leder till #rutiner. Version 2.7.
     UPPDATERING 2026-12-07: delningsbilder (Open Graph) och avsnittet #dela. Version 2.6.
-    UPPDATERING 2026-12-07: Bild 1 (A-dag-visningen), förklaring av farten och tidsåtgång. Version 2.5.
+    UPPDATERING 2026-12-07: Bild 2 (A-dag-visningen), förklaring av farten och tidsåtgång. Version 2.5.
     UPPDATERING 2026-12-07: avsnitt #utfall_261207 med Tabell 6. Version 2.4.
     UPPDATERING 2026-12-07: rutinerna A-dag, A-full och B-disk, avsnitt #schemalagg. Version 2.3.
     UPPDATERING 2026-12-07: avsnitt #sammanstallning. Version 2.2.
@@ -34,7 +35,7 @@
     UPPDATERING 2026-12-07: nytt avsnitt #rutiner med Tabell 5 (rutin A och B). Version 2.0.
     UPPDATERING 2026-12-06: nytt moment 7 (kontrollera att det som kopieras är synligt), moment 1–10. Version 1.9.
     UPPDATERING 2026-12-06: moment 7: målmappen kan bli dold och system vid kopiering av en hel disk (/DCOPY:DAT). Version 1.8.
-    UPPDATERING 2026-12-06: Bild 1 (kopieringsstatus_exempel.png) i moment 7. Version 1.7.
+    UPPDATERING 2026-12-06: Bild 2 (kopieringsstatus_exempel.png) i moment 7. Version 1.7.
     UPPDATERING 2026-12-06: momentnumren i #kopiera är samma som listans siffror (moment 1–9). Version 1.6.
     UPPDATERING 2026-12-06: moment 7: nedladdningsbart statusskript (kopieringsstatus.ps1) och kommando att köra det. Version 1.5.
     UPPDATERING 2026-12-06: kopieringsguiden (#kopiera): hastighetskontroll i moment 4, viktigast först i moment 6, nytt moment 6b (följ kopieringen). Version 1.4.
@@ -409,12 +410,52 @@ Misslyckade             : 0</code></pre>
         måste flytta läshuvudet. Det tar tid per fil, nästan oavsett storlek. Med stora filer, som foton, har jag sett drygt 30 MB/s.
       </p>
 
-      <h3 id="schemalagg" class="sub">Så körs A-dag automatiskt</h3>
+      <h3 id="schemalagg" class="sub">Så körs A-dag automatiskt: Windows Schemaläggaren</h3>
       <p>
-        Spara <code>backup_A_dag.cmd</code>, <code>a_dag.ps1</code> och <code>sammanstallning.ps1</code> i samma mapp och ändra raderna <code>set "KALLA=…"</code> och
-        <code>set "DISKNAMN=…"</code>. Öppna sedan Schemaläggaren i Windows, välj <em>Skapa enkel aktivitet</em>, ange <em>Dagligen</em> och en tid
-        då datorn brukar vara på, välj <em>Starta ett program</em> och peka på <code>.cmd</code>-filen. Kryssa under aktivitetens inställningar i att
-        den ska köras så snart som möjligt om en start missats. Välj även att en ny instans får köras parallellt, så att ett slutfönster som står öppet inte hindrar nästa dags körning. Backupdisken måste vara inkopplad.
+        Windows har ett inbyggt program, <strong>Schemaläggaren</strong>, som startar program på bestämda tider. Min dagliga backup är en
+        aktivitet där, med namnet <em>Backup A-dag</em>.
+      </p>
+      <p><strong>Så hittar du den:</strong></p>
+      <ol>
+        <li>Tryck på Windows-tangenten, skriv <em>Schemaläggaren</em> och öppna programmet. (Eller tryck Windows+R och skriv <code>taskschd.msc</code>.)</li>
+        <li>Klicka på mappen <strong>Bibliotek för Schemaläggaren</strong> i vänstra spalten. Översta raden, "Schemaläggaren (lokal)", visar bara en sammanfattning.</li>
+        <li>Leta upp aktiviteten i listan. Dubbelklicka för att se inställningarna, och stäng med Avbryt om inget ska ändras.</li>
+      </ol>
+      <figure class="bild" id="bild-schemalaggaren">
+        <figcaption><strong>Bild 1.</strong> Aktiviteten Backup A-dag i Schemaläggaren, klockan 18.00 varje dag <a class="tabell-ankare" href="#bild-schemalaggaren" aria-label="Länk till Bild 1">#</a></figcaption>
+        <img src="schemalaggaren_exempel.png" alt="Schemaläggaren i Windows med aktiviteten Backup A-dag, status Redo, utlösare klockan 18.00 varje dag" style="max-width:100%;height:auto" loading="lazy" />
+      </figure>
+      <p>
+        <strong>Så skapar du en egen:</strong> spara <code>backup_A_dag.cmd</code>, <code>a_dag.ps1</code> och <code>sammanstallning.ps1</code> i samma mapp och ändra raderna
+        <code>set "KALLA=…"</code> och <code>set "DISKNAMN=…"</code>. Välj i Schemaläggaren <em>Skapa enkel aktivitet</em>, ange <em>Dagligen</em> och en tid då datorn
+        brukar vara på, välj <em>Starta ett program</em> och peka på <code>.cmd</code>-filen. Kryssa i aktivitetens inställningar i att den ska köras så snart som möjligt
+        om en start missats, och att en ny instans får köras parallellt, så att ett öppet slutfönster inte hindrar nästa dags körning.
+      </p>
+
+      <h3 id="schemalaggare-eller-agent" class="sub">Windows Schemaläggaren eller ett agentiskt flöde med Claude?</h3>
+      <p>
+        Båda kan starta något på en bestämd tid. Skillnaden är vad som händer sedan: Schemaläggaren kör exakt de kommandon som står i filen,
+        medan en AI-agent tolkar en instruktion och väljer sina steg. Mer om det senare:
+        <a href="https://kentlundgren.github.io/AI-teknik/Skills/#delC" target="_blank" rel="noopener">agentiska arbetsflöden</a>.
+      </p>
+      <p class="tabell-rubrik" id="tabell-7"><strong>Tabell 7.</strong> Två sätt att schemalägga <a class="tabell-ankare" href="#tabell-7" aria-label="Länk till Tabell 7">#</a></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th></th><th>Windows Schemaläggaren</th><th>Schemalagd uppgift med Claude (lokal)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Startar på tid</th><td>Ja</td><td>Ja</td></tr>
+            <tr><th scope="row">Kräver</th><td>Att datorn är på och, i min inställning, att jag är inloggad</td><td>Att appen är öppen och datorn vaken</td></tr>
+            <tr><th scope="row">Gör</th><td>Samma sak varje gång</td><td>Kan läsa, bedöma och anpassa sig</td></tr>
+            <tr><th scope="row">Kostnad per körning</th><td>Ingen utöver datorn</td><td>Räknas av på abonnemangets användning</td></tr>
+            <tr><th scope="row">Kan förklara ett fel</th><td>Bara det skriptet är skrivet för</td><td>Ja, kan läsa loggen och föreslå åtgärd</td></tr>
+            <tr><th scope="row">Risk</th><td>Fortsätter göra fel sak om filen är fel</td><td>Kan göra något annat än väntat, behörigheterna avgör vad</td></tr>
+            <tr><th scope="row">Passar för</th><td>Själva backupen</td><td>Uppföljning, till exempel att läsa loggar och säga till om något avviker</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        För A-dag väljer jag Schemaläggaren: uppgiften är mekanisk och ska vara förutsägbar. En agent kan komplettera den, men bör inte vara det som utför kopian.
+        Jämförelsen är mina egna överväganden.
       </p>
 
       <h3 id="cmd-filer" class="sub">Vad är en .cmd-fil?</h3>
@@ -518,7 +559,7 @@ Misslyckade             : 0</code></pre>
 <pre class="kommando"><code>powershell -ExecutionPolicy Bypass -File "$HOME\Downloads\kopieringsstatus.ps1" -Disk E -TotalGiB 700 -Logg "E:\kopia.log"</code></pre>
           <figure class="bild" id="bild-kopieringsstatus">
             <img src="kopieringsstatus_exempel.png" alt="PowerShell-fönster som visar en förloppsstapel på 14,2 procent, 100,7 GiB kopierat av 708,5 GiB, hastighet 34,5 MB/s, återstående tid ca 5 timmar och 1 minut, och senaste raden i loggen" width="520">
-            <figcaption><strong>Bild 1.</strong> Så ser skriptet ut under en pågående kopiering (en stor fotosamling, klockan 20:30): 14,2 %, 100,7 GiB av 708,5 GiB, 34,5 MB/s och ungefär 5 timmar kvar. Återstående tid är en uppskattning från den senaste halvminutens fart.</figcaption>
+            <figcaption><strong>Bild 2.</strong> Så ser skriptet ut under en pågående kopiering (en stor fotosamling, klockan 20:30): 14,2 %, 100,7 GiB av 708,5 GiB, 34,5 MB/s och ungefär 5 timmar kvar. Återstående tid är en uppskattning från den senaste halvminutens fart.</figcaption>
           </figure>
           Utan <code>-TotalGiB</code> visas bara kopierad mängd och fart. Kopierat räknas från när du startar skriptet. Kopierade du redan innan, lägg till <code>-BaselineGiB</code> med det upptagna utrymmet på den nya disken före kopieringen. Ctrl+C avslutar visningen, kopieringen fortsätter.</li>
         <li><strong>Moment 9. Avbröts det? Kör samma kommando igen.</strong> Vad det är: återupptagning. Kommandot kopierar då bara det som saknas.</li>
@@ -639,7 +680,7 @@ Misslyckade             : 0</code></pre>
 
   <!-- Sidfot (sidram): bara versionsraden. Höj versionen och datumet vid varje ändring av sidan. -->
   <footer class="site-footer">
-    <p class="versionsrad">Version 3.0 · 2026-12-07 · Kent Lundgren</p>
+    <p class="versionsrad">Version 3.1 · 2026-12-07 · Kent Lundgren</p>
   </footer>
 
   <!-- Hörn (sidram): GitHub nere till vänster, teknik nere till höger -->
