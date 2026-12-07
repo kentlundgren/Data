@@ -36,13 +36,7 @@ param(
 $VERSION = '1.7'
 $VERSIONSDATUM = '2026-12-07'
 
-function Get-Byte([string]$Mapp) {
-  $ut = robocopy $Mapp "$env:TEMP\finns_inte_status" /E /L /BYTES /NFL /NDL /NJH /R:0 /W:0
-  foreach ($rad in $ut) { if ($rad -match '^\s*Bytes\s*:\s*(\d+)') { return [double]$Matches[1] } }
-  return 0
-}
-
-# Utan -Disk: hamta mal-disk, logg och (nar kallan ar en mapp) totalmangd fran den robocopy som kors.
+# Utan -Disk: hamta mal-disk, logg och startvarden fran den robocopy som kors.
 if ($Disk -eq '') {
   $p = @(Get-CimInstance Win32_Process -Filter "Name='robocopy.exe'") | Select-Object -First 1
   if (-not $p -or $p.CommandLine -notmatch 'robocopy(\.exe)?"?\s+("[^"]+"|\S+)\s+("[^"]+"|\S+)') {
@@ -53,12 +47,12 @@ if ($Disk -eq '') {
   $till = $Matches[3].Trim('"')
   $Disk = $till.Substring(0, 1)
   if ($Logg -eq '' -and $p.CommandLine -match '/LOG\+?:("[^"]+"|\S+)') { $Logg = $Matches[1].Trim('"') }
-  if ($fran -notmatch '^[A-Za-z]:\\?$') {
-    Write-Host "Raknar hur mycket som finns i kallan och i backupen (kan ta nagon minut) ..."
-    $TotalGiB = (Get-Byte $fran) / 1GB
-    $finns = Get-Byte $till
-    $u = Get-Volume -DriveLetter $Disk
-    $BaselineGiB = [math]::Max([double]0, [double]($u.Size - $u.SizeRemaining - $finns)) / 1GB
+  # Startvarden skrivna av rutinen: "belagt GiB vid start;GiB att kopiera" i <mal>_start.txt (punkt som decimaltecken).
+  $start = "$($till)_start.txt"
+  if (Test-Path -LiteralPath $start) {
+    $delar = (Get-Content -LiteralPath $start -TotalCount 1) -split ';'
+    $BaselineGiB = [double]::Parse($delar[0], [Globalization.CultureInfo]::InvariantCulture)
+    $TotalGiB = [double]::Parse($delar[1], [Globalization.CultureInfo]::InvariantCulture)
   }
 }
 $Disk = $Disk.TrimEnd(':')
