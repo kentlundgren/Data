@@ -21,6 +21,7 @@
 
   Historik:
     2026-12-06  Version 1.0: sidan skapades.
+    UPPDATERING 2026-12-07: rutinerna A-dag, A-full och B-disk, avsnitt #schemalagg. Version 2.3.
     UPPDATERING 2026-12-07: avsnitt #sammanstallning. Version 2.2.
     UPPDATERING 2026-12-07: .cmd-filer i Tabell 5, avsnitt #cmd-filer, ett ankare i rubriken. Version 2.1.
     UPPDATERING 2026-12-07: nytt avsnitt #rutiner med Tabell 5 (rutin A och B). Version 2.0.
@@ -75,8 +76,9 @@
 
     <!-- Förklaringar som visas vid hovring, fokus och tryck. Texten hämtas av index.js. -->
     <div hidden>
-      <span id="t-cmd14">backup_14dagar.cmd (rutin A): kopierar en mapp med dokument till en ny mapp med dagens datum på backupdisken. Du anger diskens bokstav. Med ordet prova efter bokstaven visas bara vad som skulle kopieras. Inget raderas, och en logg skrivs.</span>
-      <span id="t-cmddisk">kopiera_disk.cmd (rutin B): kopierar en hel disk till en mapp på en annan disk. Du anger disk, målmapp och mappar att hoppa över. Kan köras om efter ett avbrott, skriver en logg och gör målmappen synlig när den är klar.</span>
+      <span id="t-cmddag">backup_A_dag.cmd (rutin A-dag): kopierar bara nya och ändrade filer till mappen aktuell på backupdisken, som hittas på sitt namn. Körs automatiskt en gång om dagen. Inget raderas. Skriver logg och sammanställning.</span>
+      <span id="t-cmdfull">backup_A_full.cmd (rutin A-full): kopierar allt till en ny mapp med dagens datum på backupdisken. Du anger diskens bokstav. Med ordet prova efter bokstaven visas bara vad som skulle kopieras. Skriver logg och sammanställning.</span>
+      <span id="t-cmddisk">kopiera_disk.cmd (rutin B-disk): kopierar en hel disk till en mapp på en annan disk. Du anger disk, målmapp och mappar att hoppa över. Kan köras om efter ett avbrott, skriver en logg och gör målmappen synlig när den är klar.</span>
       <span id="t-hdd">HDD (hårddisk): en disk med roterande skivor och en läshuvud som rör sig. Billig per TB, men mekanisk och känsligare för stötar.</span>
       <span id="t-ssd">SSD: en disk med flashminne och inga rörliga delar. Tåligare mot stötar och snabbare med många små filer, men dyrare per TB.</span>
       <span id="t-tb">TB (terabyte): en biljon byte, 1 000 000 000 000. Tillverkare anger storlek så. Windows räknar i stället i GiB, där 1 GiB är 1 073 741 824 byte, och visar det som "GB". En disk på 1 TB visar därför ungefär 931 GB i Utforskaren.</span>
@@ -330,39 +332,46 @@
       </p>
     </section>
 
-    <!-- 5b2. Mina två rutiner -->
+    <!-- 5b2. Mina tre rutiner -->
     <section class="card" aria-labelledby="rutiner">
-      <h2 id="rutiner">Mina två rutiner för kopiering och backup</h2>
+      <h2 id="rutiner">Mina tre rutiner för kopiering och backup</h2>
       <p>
-        Jag har två rutiner. Den ena är den vanliga säkerhetskopian, den andra används när en hel disk ska räddas eller flyttas.
+        Jag har tre rutiner. A står för säkerhetskopian av dokumenten (A-dag och A-full), B för en hel disk (B-disk).
       </p>
-      <p class="tabell-rubrik" id="tabell-5"><strong>Tabell 5.</strong> Rutin A och rutin B <a class="tabell-ankare" href="#tabell-5" aria-label="Länk till Tabell 5">#</a></p>
+      <p class="tabell-rubrik" id="tabell-5"><strong>Tabell 5.</strong> Rutinerna A-dag, A-full och B-disk <a class="tabell-ankare" href="#tabell-5" aria-label="Länk till Tabell 5">#</a></p>
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th></th><th>Rutin A: normal backup (var 14:e dag)</th><th>Rutin B: rädda en hel disk</th></tr>
+            <tr><th></th><th>A-dag</th><th>A-full</th><th>B-disk</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Källa</th><td>Mappen med de egna dokumenten på den primära disken (D:)</td><td>Hela den gamla disken (F:, NyElements)</td></tr>
-            <tr><th scope="row">Mål</th><td><code>Backup_av_dokument\ÅÅMMDD</code> (ny datummapp varje gång)</td><td><code>E:\FranNyElement</code></td></tr>
-            <tr><th scope="row">Undantag</th><td>Inga</td><td>De gamla datummapparna 260619, 260702, 260802 och 260913</td></tr>
-            <tr><th scope="row">Hur ofta</th><td>Var 14:e dag</td><td>En gång</td></tr>
-            <tr><th scope="row"><code>.cmd</code>-fil</th>
-              <td><button type="button" class="term" data-tip="t-cmd14" aria-describedby="t-cmd14">backup_14dagar.cmd</button><br /><a href="https://github.com/kentlundgren/Data/blob/main/backup/backup_14dagar.cmd" target="_blank" rel="noopener">Visa innehållet</a></td>
-              <td><button type="button" class="term" data-tip="t-cmddisk" aria-describedby="t-cmddisk">kopiera_disk.cmd</button><br /><a href="https://github.com/kentlundgren/Data/blob/main/backup/kopiera_disk.cmd" target="_blank" rel="noopener">Visa innehållet</a></td></tr>
+            <tr><th scope="row">Gör</th><td>Kopierar bara nytt och ändrat</td><td>Kopierar allt</td><td>Räddar eller flyttar en hel disk</td></tr>
+            <tr><th scope="row">Källa</th><td>Mappen med de egna dokumenten på den primära disken (D:)</td><td>Mappen med de egna dokumenten på den primära disken (D:)</td><td>Hela den gamla disken (F:, NyElements)</td></tr>
+            <tr><th scope="row">Mål</th><td><code>Backup_av_dokument\aktuell</code> (samma mapp varje gång)</td><td><code>Backup_av_dokument\ÅÅMMDD</code> (ny datummapp varje gång)</td><td><code>E:\FranNyElement</code></td></tr>
+            <tr><th scope="row">Undantag</th><td>Inga</td><td>Inga</td><td>De gamla datummapparna 260619, 260702, 260802 och 260913</td></tr>
+            <tr><th scope="row">Hur ofta</th><td>Varje dag kl. 18, automatiskt</td><td>Var 14:e dag</td><td>Vid behov</td></tr>
+            <tr><th scope="row"><code>.cmd</code>-fil</th><td><button type="button" class="term" data-tip="t-cmddag" aria-describedby="t-cmddag">backup_A_dag.cmd</button><br /><a href="https://github.com/kentlundgren/Data/blob/main/backup/backup_A_dag.cmd" target="_blank" rel="noopener">Visa innehållet</a></td><td><button type="button" class="term" data-tip="t-cmdfull" aria-describedby="t-cmdfull">backup_A_full.cmd</button><br /><a href="https://github.com/kentlundgren/Data/blob/main/backup/backup_A_full.cmd" target="_blank" rel="noopener">Visa innehållet</a></td><td><button type="button" class="term" data-tip="t-cmddisk" aria-describedby="t-cmddisk">kopiera_disk.cmd</button><br /><a href="https://github.com/kentlundgren/Data/blob/main/backup/kopiera_disk.cmd" target="_blank" rel="noopener">Visa innehållet</a></td></tr>
           </tbody>
         </table>
       </div>
-      <p><strong>Ordningen när en disk krånglar:</strong> rutin B först, så att det som finns på den dåliga disken räddas, och därefter rutin A.</p>
+      <p><strong>Ordningen när en disk krånglar:</strong> B-disk först, så att det som finns på den dåliga disken räddas, och därefter A-full och A-dag.</p>
 
-      <h3 id="sammanstallning" class="sub">Sammanställning efter rutin A</h3>
+      <h3 id="sammanstallning" class="sub">Sammanställning efter A-dag och A-full</h3>
       <p>
-        Efter kopieringen räknar <code>backup_14dagar.cmd</code> filer, mappar och storlek i både källan och backupen, och skriver
+        Efter kopieringen räknar <code>.cmd</code>-filen för A-dag och A-full filer, mappar och storlek i både källan och backupen, och skriver
         om de stämmer överens. Resultatet sparas i <code>ÅÅMMDD_sammanstallning.txt</code> och som en rad i
         <code>sammanstallningar.csv</code> på backupdisken. Det görs av
         <a href="https://github.com/kentlundgren/Data/blob/main/backup/sammanstallning.ps1" target="_blank" rel="noopener">sammanstallning.ps1</a>,
         som ska ligga i samma mapp som <code>.cmd</code>-filen. Lika antal och lika många byte betyder att allt har kommit med,
-        men filernas innehåll jämförs inte.
+        men filernas innehåll jämförs inte. I A-dag får backupen ha fler filer än källan, eftersom raderade filer ligger kvar. Där kontrolleras att inget i källan saknas.
+      </p>
+
+      <h3 id="schemalagg" class="sub">Så körs A-dag automatiskt</h3>
+      <p>
+        Spara <code>backup_A_dag.cmd</code> och <code>sammanstallning.ps1</code> i samma mapp och ändra raderna <code>set "KALLA=…"</code> och
+        <code>set "DISKNAMN=…"</code>. Öppna sedan Schemaläggaren i Windows, välj <em>Skapa enkel aktivitet</em>, ange <em>Dagligen</em> och en tid
+        då datorn brukar vara på, välj <em>Starta ett program</em> och peka på <code>.cmd</code>-filen. Kryssa under aktivitetens inställningar i att
+        den ska köras så snart som möjligt om en start missats. Backupdisken måste vara inkopplad.
       </p>
 
       <h3 id="cmd-filer" class="sub">Vad är en .cmd-fil?</h3>
@@ -376,13 +385,13 @@
         <li><strong>Läsa den:</strong> högerklicka och öppna i Anteckningar, eller följ länken i tabellen. Dubbelklick <em>kör</em> filen.</li>
         <li><strong>Raderna:</strong> <code>rem</code> är en förklaring som inte körs, <code>set</code> sparar ett värde, <code>if</code> kontrollerar något och <code>robocopy</code> gör själva kopieringen.</li>
         <li><strong>Var den körs:</strong> på din egen dator med Windows. En webbsida kan inte starta den. Spara filen, till exempel i Hämtade filer.</li>
-        <li><strong>När:</strong> när diskarna är inkopplade. Rutin A varannan vecka, rutin B bara när en hel disk ska räddas eller bytas.</li>
+        <li><strong>När:</strong> när diskarna är inkopplade. A-dag varje dag, A-full varannan vecka, B-disk bara när en hel disk ska räddas eller bytas.</li>
         <li><strong>Hur:</strong> dubbelklicka, eller skriv i PowerShell. Prova först, då kopieras ingenting:
-<pre class="kommando"><code>&amp; "$HOME\Downloads\backup_14dagar.cmd" E prova</code></pre></li>
-        <li><strong>Försiktighet:</strong> läs en <code>.cmd</code>-fil innan du kör den, särskilt om den kommer från någon annan. Windows kan varna för en nedladdad fil. I <code>backup_14dagar.cmd</code> måste raden <code>set "KALLA=…"</code> först ändras till din egen mapp.</li>
+<pre class="kommando"><code>&amp; "$HOME\Downloads\backup_A_full.cmd" E prova</code></pre></li>
+        <li><strong>Försiktighet:</strong> läs en <code>.cmd</code>-fil innan du kör den, särskilt om den kommer från någon annan. Windows kan varna för en nedladdad fil. I <code>backup_A_full.cmd</code> måste raden <code>set "KALLA=…"</code> först ändras till din egen mapp.</li>
       </ul>
       <p class="note">
-        Rutin B visar räddningen av min krånglande disk i december 2026. Hur kopieringen görs står i
+        B-disk visar räddningen av min krånglande disk i december 2026. Hur kopieringen görs står i
         <a href="#kopiera">Så kopierar du en hel disk till en ny</a>.
       </p>
     </section>
@@ -544,7 +553,7 @@
 
   <!-- Sidfot (sidram): bara versionsraden. Höj versionen och datumet vid varje ändring av sidan. -->
   <footer class="site-footer">
-    <p class="versionsrad">Version 2.2 · 2026-12-07 · Kent Lundgren</p>
+    <p class="versionsrad">Version 2.3 · 2026-12-07 · Kent Lundgren</p>
   </footer>
 
   <!-- Hörn (sidram): GitHub nere till vänster, teknik nere till höger -->

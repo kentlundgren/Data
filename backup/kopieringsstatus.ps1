@@ -1,5 +1,6 @@
 # kopieringsstatus.ps1 - visar hur en kopiering (till exempel med robocopy) gar, i ett PowerShell-fonster.
-# Version 1.4 - 2026-12-07 - Kent Lundgren
+# Version 1.5 - 2026-12-07 - Kent Lundgren
+# UPPDATERING 2026-12-07: rutinnamnen A-dag, A-full och B-disk.
 # UPPDATERING 2026-12-07: visningen uppdateras var tionde sekund.
 # UPPDATERING 2026-12-07: skiljer pa "gar igenom mappar" (loggen vaxer, 0 MB/s) och att inget hander.
 # UPPDATERING 2026-12-07: visar om rutin A eller rutin B kors, och hur manga kopieringar som pagar.
@@ -65,7 +66,7 @@ while ($true) {
   Write-Host "$rubrik   $(Get-Date -Format 'HH:mm:ss')"
   Write-Host ""
 
-  # Vilken rutin kors? Avgors av hur robocopy startades: hel disk som kalla = B, mal i Backup_av_dokument = A.
+  # Vilken rutin kors? Avgors av hur robocopy startades: hel disk som kalla = B-disk, mal aktuell = A-dag, datummapp = A-full.
   $a = [char]0x00E4
   $o = [char]0x00F6
   $rc = @(Get-CimInstance Win32_Process -Filter "Name='robocopy.exe'" -ErrorAction SilentlyContinue)
@@ -74,8 +75,9 @@ while ($true) {
     if ($p.CommandLine -match 'robocopy(\.exe)?"?\s+("[^"]+"|\S+)\s+("[^"]+"|\S+)') {
       $fran = $Matches[2].Trim('"')
       $till = $Matches[3].Trim('"')
-      if ($fran -match '^[A-Za-z]:\\?$') { $namn = "RUTIN B: r${a}dda en hel disk" }
-      elseif ($till -match 'Backup_av_dokument') { $namn = "RUTIN A: normal backup (var 14:e dag)" }
+      if ($fran -match '^[A-Za-z]:\\?$') { $namn = "RUTIN B-DISK: r${a}dda en hel disk" }
+      elseif ($till -match 'Backup_av_dokument\\aktuell') { $namn = "RUTIN A-DAG: daglig backup av nytt och ${a}ndrat" }
+      elseif ($till -match 'Backup_av_dokument') { $namn = "RUTIN A-FULL: kopia av allt till en datummapp" }
       else { $namn = "Annan kopiering (varken rutin A eller B)" }
       Write-Host $namn -ForegroundColor Cyan
       Write-Host "  fran $fran  till $till"

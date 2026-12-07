@@ -1,7 +1,7 @@
 @echo off
 rem ============================================================
-rem  backup_14dagar.cmd  -  Rutin A: normal backup, till exempel var 14:e dag.
-rem  Version 1.1 - 2026-12-07 - Kent Lundgren
+rem  backup_A_full.cmd  -  Rutin A-full: kopia av allt, till exempel var 14:e dag.
+rem  Version 1.2 - 2026-12-07 - Kent Lundgren
 rem  Skriven utan a, a och o (bara ASCII), sa att Kommandotolken laser filen ratt.
 rem
 rem  Kopierar mappen i KALLA till <disk>\Backup_av_dokument\AAMMDD (dagens datum).
@@ -10,8 +10,8 @@ rem  ANDRA FORST raden "set KALLA=..." nedan till din egen mapp.
 rem
 rem  SA HAR ANVANDS DEN
 rem    Dubbelklicka och skriv backupdiskens bokstav, till exempel E
-rem    Eller:  backup_14dagar.cmd E          (kopierar)
-rem            backup_14dagar.cmd E prova    (visar bara vad som skulle kopieras)
+rem    Eller:  backup_A_full.cmd E          (kopierar)
+rem            backup_A_full.cmd E prova    (visar bara vad som skulle kopieras)
 rem
 rem  Inget raderas (ingen /MIR) och inget andras i kallan. Loggen: <disk>\Backup_av_dokument\AAMMDD.log
 rem  Efter kopieringen sparas antal filer och storlek i AAMMDD_sammanstallning.txt (kraver sammanstallning.ps1).

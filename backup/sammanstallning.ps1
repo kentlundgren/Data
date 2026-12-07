@@ -9,7 +9,9 @@
 
 param(
   [Parameter(Mandatory = $true)][string]$Kalla,
-  [Parameter(Mandatory = $true)][string]$Mal
+  [Parameter(Mandatory = $true)][string]$Mal,
+  # -Aktuell (rutin A-dag): backupen far innehalla fler filer an kallan, eftersom raderade filer ligger kvar.
+  [switch]$Aktuell
 )
 
 function Get-Antal([string]$Mapp) {
@@ -26,6 +28,14 @@ $k = Get-Antal $Kalla
 $m = Get-Antal $Mal
 $stammer = ($k.Files -eq $m.Files -and $k.Bytes -eq $m.Bytes)
 $resultat = if ($stammer) { 'STAMMER: lika manga filer och byte' } else { 'SKILLNAD: kontrollera loggen' }
+if ($Aktuell) {
+  # Hur manga filer i kallan saknas eller ar andrade i backupen? Andra talet pa raden "Files" ar "skulle kopieras".
+  $jfr = robocopy $Kalla $Mal /E /L /NFL /NDL /NJH /R:0 /W:0
+  $saknas = -1
+  foreach ($rad in $jfr) { if ($rad -match '^\s*Files\s*:\s*\d+\s+(\d+)') { $saknas = [long]$Matches[1] } }
+  $stammer = ($saknas -eq 0)
+  $resultat = if ($stammer) { 'STAMMER: alla filer i kallan finns i backupen (backupen kan ha fler, raderade filer ligger kvar)' } else { "SKILLNAD: $saknas filer saknas eller ar andrade, kontrollera loggen" }
+}
 $nu = Get-Date -Format 'yyyy-MM-dd HH:mm'
 
 $text = @(
