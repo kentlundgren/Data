@@ -13,6 +13,9 @@ Hur man väljer en extern disk för backup: SSD eller hårddisk (HDD), 2 TB elle
 | [index.js](https://github.com/kentlundgren/Data/blob/main/backup/index.js) | Interaktivitet: beslutshjälp, kalkylator, förklaringsrutor och rutan om teknik. Priserna ligger i konstanten `PRISER` |
 | [kopieringsstatus_exempel.png](https://kentlundgren.github.io/Data/backup/kopieringsstatus_exempel.png) | Skärmbild av skriptet under en pågående kopiering (Bild 1 i moment 8, publika och privata sidan) |
 | [kopieringsstatus.ps1](https://github.com/kentlundgren/Data/blob/main/backup/kopieringsstatus.ps1) | PowerShell-skript som visar förlopp, fart och återstående tid för en pågående kopiering (läser bara, ändrar inget). Nedladdningslänk i moment 8 på sidan |
+| [backup_14dagar.cmd](https://github.com/kentlundgren/Data/blob/main/backup/backup_14dagar.cmd) | Rutin A: kopierar en dokumentmapp till en datummapp på backupdisken. Raden `set "KALLA=…"` ändras till den egna mappen |
+| [kopiera_disk.cmd](https://github.com/kentlundgren/Data/blob/main/backup/kopiera_disk.cmd) | Rutin B: kopierar en hel disk till en mapp på en annan disk |
+| [.gitattributes](https://github.com/kentlundgren/Data/blob/main/backup/.gitattributes) | Ger `.cmd`-filerna Windows radslut |
 | [val-av-backupdisk_261206.md](https://github.com/kentlundgren/Data/blob/main/backup/val-av-backupdisk_261206.md) | Den längre texten bakom sidan: SSD mot hårddisk, Data Rescue Service, vad man gör när en disk krånglar, och källor |
 
 ## Att tänka på
