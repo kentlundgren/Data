@@ -1,5 +1,6 @@
 # kopieringsstatus.ps1 - visar hur en kopiering (till exempel med robocopy) gar, i ett PowerShell-fonster.
-# Version 1.2 - 2026-12-07 - Kent Lundgren
+# Version 1.3 - 2026-12-07 - Kent Lundgren
+# UPPDATERING 2026-12-07: skiljer pa "gar igenom mappar" (loggen vaxer, 0 MB/s) och att inget hander.
 # UPPDATERING 2026-12-07: visar om rutin A eller rutin B kors, och hur manga kopieringar som pagar.
 # UPPDATERING 2026-12-07: visar rubrik (-Titel) och vilken mapp och fil som kopieras just nu (hamtat ur loggen).
 # Filen ar skriven utan a, a och o (bara ASCII) sa att PowerShell 5.1 laser den ratt.
@@ -65,6 +66,7 @@ while ($true) {
 
   # Vilken rutin kors? Avgors av hur robocopy startades: hel disk som kalla = B, mal i Backup_av_dokument = A.
   $a = [char]0x00E4
+  $o = [char]0x00F6
   $rc = @(Get-CimInstance Win32_Process -Filter "Name='robocopy.exe'" -ErrorAction SilentlyContinue)
   if ($rc.Count -eq 0) { Write-Host "INGEN kopiering kors just nu (klar eller stoppad)." -ForegroundColor Yellow }
   foreach ($p in $rc) {
@@ -94,7 +96,16 @@ while ($true) {
     $eta = [TimeSpan]::FromSeconds(($total - $kopierat) / ($mbs * 1MB))
     Write-Host ("Aterstar : ca {0} h {1} min  (uppskattning)" -f [int]$eta.TotalHours, $eta.Minutes)
   }
-  if ($mbs -lt 0.5) { Write-Host "OBS: ingen okning just nu. Kan vara en stor fil som skrivs, eller att kopieringen stannat." }
+  $loggNu = 0
+  if ($Logg -ne '' -and (Test-Path $Logg)) { $loggNu = (Get-Item $Logg).Length }
+  if ($mbs -lt 0.5) {
+    if ($loggForra -gt 0 -and $loggNu -gt $loggForra) {
+      Write-Host "ARBETAR: robocopy g${a}r igenom mappar. Filer som redan finns hoppas ${o}ver, d${a}rf${o}r 0 MB/s." -ForegroundColor Green
+    } else {
+      Write-Host "OBS: ingen okning just nu. Kan vara en stor fil som skrivs, eller att kopieringen stannat."
+    }
+  }
+  $loggForra = $loggNu
   if ($mapp -ne '') { Write-Host ""; Write-Host "Mapp nu  : $mapp" }
   if ($fil -ne '') { Write-Host "Fil nu   : $fil" }
   if ($sista -ne '') { Write-Host ""; Write-Host "Senaste rad i loggen: $sista" }
