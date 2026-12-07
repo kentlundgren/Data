@@ -1,7 +1,7 @@
 @echo off
 rem ============================================================
 rem  backup_A_full.cmd  -  Rutin A-full: kopia av allt, till exempel var 14:e dag.
-rem  Version 1.2 - 2026-12-07 - Kent Lundgren
+rem  Version 1.3 - 2026-12-07 - Kent Lundgren
 rem  Skriven utan a, a och o (bara ASCII), sa att Kommandotolken laser filen ratt.
 rem
 rem  Kopierar mappen i KALLA till <disk>\Backup_av_dokument\AAMMDD (dagens datum).
@@ -13,7 +13,7 @@ rem    Dubbelklicka och skriv backupdiskens bokstav, till exempel E
 rem    Eller:  backup_A_full.cmd E          (kopierar)
 rem            backup_A_full.cmd E prova    (visar bara vad som skulle kopieras)
 rem
-rem  Inget raderas (ingen /MIR) och inget andras i kallan. Loggen: <disk>\Backup_av_dokument\AAMMDD.log
+rem  Inget raderas (ingen /MIR) och inget andras i kallan. Loggen: <disk>\Backup_av_dokument\loggar\AAMMDD.log
 rem  Efter kopieringen sparas antal filer och storlek i AAMMDD_sammanstallning.txt (kraver sammanstallning.ps1).
 rem ============================================================
 
@@ -39,7 +39,7 @@ set "MAL=%BAS%\%DATUM%"
 
 set PROVA=
 if /i "%~2"=="prova" set PROVA=/L
-if not exist "%BAS%\" if not defined PROVA mkdir "%BAS%"
+if not defined PROVA if not exist "%BAS%\loggar\" mkdir "%BAS%\loggar"
 
 echo Fran: %KALLA%
 echo Till: %MAL%
@@ -47,7 +47,7 @@ if defined PROVA (
   echo *** PROVKORNING: inget kopieras ***
   robocopy "%KALLA%" "%MAL%" /E /L /R:1 /W:1 /NP /NFL /NDL
 ) else (
-  robocopy "%KALLA%" "%MAL%" /E /COPY:DAT /DCOPY:DT /R:2 /W:2 /NP /LOG:"%BAS%\%DATUM%.log" /TEE
+  robocopy "%KALLA%" "%MAL%" /E /COPY:DAT /DCOPY:DT /R:2 /W:2 /NP /LOG:"%BAS%\loggar\%DATUM%.log" /TEE
 )
 set KOD=%errorlevel%
 echo.
