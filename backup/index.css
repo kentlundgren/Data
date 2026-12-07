@@ -239,3 +239,9 @@ a.corner:visited { color: var(--muted); }
 @media print {
   .brodsmulor, .corner { display: none; }
 }
+
+/* Dela sidan */
+.delagrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+.delakort { margin: 0; overflow-wrap: anywhere; }
+.delakort img { width: 100%; height: auto; border-radius: 8px; border: 1px solid #334155; }
+.kopiera-lank { margin-top: .4rem; padding: .35rem .8rem; border-radius: 6px; border: 1px solid #334155; background: #1e293b; color: #e2e8f0; cursor: pointer; }

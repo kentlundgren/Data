@@ -21,6 +21,7 @@
 
   Historik:
     2026-12-06  Version 1.0: sidan skapades.
+    UPPDATERING 2026-12-07: delningsbilder (Open Graph) och avsnittet #dela. Version 2.6.
     UPPDATERING 2026-12-07: Bild 1 (A-dag-visningen), förklaring av farten och tidsåtgång. Version 2.5.
     UPPDATERING 2026-12-07: avsnitt #utfall_261207 med Tabell 6. Version 2.4.
     UPPDATERING 2026-12-07: rutinerna A-dag, A-full och B-disk, avsnitt #schemalagg. Version 2.3.
@@ -45,6 +46,19 @@
   <title>Välja extern disk för backup: SSD eller hårddisk, 2 TB eller 4 TB</title>
   <meta name="description" content="Beslutshjälp, jämförelse av pris per TB och en kalkylator för att välja extern disk för backup: SSD eller hårddisk, och hur stor disk som behövs." />
   <link rel="stylesheet" href="index.css" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="sv_SE" />
+  <meta property="og:title" content="Så säkerhetskopierar jag" />
+  <meta property="og:description" content="Mina tre rutiner för foton, musik och dokument, och hur jag väljer disk." />
+  <meta property="og:url" content="https://kentlundgren.github.io/Data/backup/" />
+  <meta property="og:image" content="https://kentlundgren.github.io/Data/backup/og/og-backup.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Tre backuprutiner: A-dag, A-full och B-disk" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Så säkerhetskopierar jag" />
+  <meta name="twitter:description" content="Mina tre rutiner för foton, musik och dokument, och hur jag väljer disk." />
+  <meta name="twitter:image" content="https://kentlundgren.github.io/Data/backup/og/og-backup.jpg" />
 </head>
 <body>
 
@@ -452,6 +466,30 @@
       </p>
     </section>
 
+    <!-- Dela sidan -->
+    <section class="card" aria-labelledby="dela">
+      <h2 id="dela">Dela sidan</h2>
+      <p>Fyra länkar till samma sida, var och en med sin egen förhandsbild beroende på vad jag vill framhålla.</p>
+      <div class="delagrid">
+        <figure class="delakort">
+          <img src="og/og-backup.jpg" alt="Delningsbild: Backup i allmänhet" loading="lazy" />
+          <figcaption><strong>Backup i allmänhet</strong><br /><a href="https://kentlundgren.github.io/Data/backup/">https://kentlundgren.github.io/Data/backup/</a><br /><button type="button" class="kopiera-lank" data-lank="https://kentlundgren.github.io/Data/backup/">Kopiera länk</button></figcaption>
+        </figure>
+        <figure class="delakort">
+          <img src="og/og-a-dag.jpg" alt="Delningsbild: A-dag" loading="lazy" />
+          <figcaption><strong>A-dag</strong><br /><a href="https://kentlundgren.github.io/Data/backup/a-dag/">https://kentlundgren.github.io/Data/backup/a-dag/</a><br /><button type="button" class="kopiera-lank" data-lank="https://kentlundgren.github.io/Data/backup/a-dag/">Kopiera länk</button></figcaption>
+        </figure>
+        <figure class="delakort">
+          <img src="og/og-a-full.jpg" alt="Delningsbild: A-full" loading="lazy" />
+          <figcaption><strong>A-full</strong><br /><a href="https://kentlundgren.github.io/Data/backup/a-full/">https://kentlundgren.github.io/Data/backup/a-full/</a><br /><button type="button" class="kopiera-lank" data-lank="https://kentlundgren.github.io/Data/backup/a-full/">Kopiera länk</button></figcaption>
+        </figure>
+        <figure class="delakort">
+          <img src="og/og-b-disk.jpg" alt="Delningsbild: B-disk" loading="lazy" />
+          <figcaption><strong>B-disk</strong><br /><a href="https://kentlundgren.github.io/Data/backup/b-disk/">https://kentlundgren.github.io/Data/backup/b-disk/</a><br /><button type="button" class="kopiera-lank" data-lank="https://kentlundgren.github.io/Data/backup/b-disk/">Kopiera länk</button></figcaption>
+        </figure>
+      </div>
+    </section>
+
     <!-- 5c. Så kopierar du en hel disk -->
     <section class="card" aria-labelledby="kopiera">
       <h2 id="kopiera">Så kopierar du en hel disk till en ny</h2>
@@ -609,7 +647,7 @@
 
   <!-- Sidfot (sidram): bara versionsraden. Höj versionen och datumet vid varje ändring av sidan. -->
   <footer class="site-footer">
-    <p class="versionsrad">Version 2.5 · 2026-12-07 · Kent Lundgren</p>
+    <p class="versionsrad">Version 2.6 · 2026-12-07 · Kent Lundgren</p>
   </footer>
 
   <!-- Hörn (sidram): GitHub nere till vänster, teknik nere till höger -->

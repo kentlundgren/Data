@@ -13,6 +13,7 @@
 
   Historik:
     2026-12-06  Version 1.0: skapad.
+    UPPDATERING 2026-12-07: knappen "Kopiera länk" i avsnittet Dela sidan. Version 2.6 (delas med index.html).
     UPPDATERING 2026-12-07: ingen kodändring. Version 2.5 (delas med index.html).
     UPPDATERING 2026-12-07: ingen kodändring. Version 2.4 (delas med index.html).
     UPPDATERING 2026-12-07: ingen kodändring. Version 2.3 (delas med index.html).
@@ -334,4 +335,17 @@ document.addEventListener("DOMContentLoaded", function () {
     if (e.key === "Escape" && techModal.classList.contains("show")) { stangRuta(); }
   });
 
+});
+
+/* Dela sidan: kopiera en länk till urklipp. */
+document.querySelectorAll('.kopiera-lank').forEach(function (knapp) {
+  knapp.addEventListener('click', function () {
+    var lank = knapp.getAttribute('data-lank');
+    var klart = function (text) {
+      knapp.textContent = text;
+      setTimeout(function () { knapp.textContent = 'Kopiera länk'; }, 2000);
+    };
+    if (!navigator.clipboard) { klart('Markera länken och kopiera'); return; }
+    navigator.clipboard.writeText(lank).then(function () { klart('Kopierad'); }, function () { klart('Markera länken och kopiera'); });
+  });
 });
