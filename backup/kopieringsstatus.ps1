@@ -1,5 +1,6 @@
 # kopieringsstatus.ps1 - visar hur en kopiering (till exempel med robocopy) gar, i ett PowerShell-fonster.
-# Version 1.0 - 2026-12-06 - Kent Lundgren
+# Version 1.1 - 2026-12-07 - Kent Lundgren
+# UPPDATERING 2026-12-07: visar rubrik (-Titel) och vilken mapp och fil som kopieras just nu (hamtat ur loggen).
 # Filen ar skriven utan a, a och o (bara ASCII) sa att PowerShell 5.1 laser den ratt.
 #
 # VAD DEN GOR
@@ -22,7 +23,8 @@ param(
   [Parameter(Mandatory = $true)][string]$Disk,
   [double]$TotalGiB = 0,
   [double]$BaselineGiB = -1,
-  [string]$Logg = ''
+  [string]$Logg = '',
+  [string]$Titel = ''
 )
 
 $Disk = $Disk.TrimEnd(':')
@@ -44,10 +46,20 @@ while ($true) {
   $mbs = 0
   if ($sek -gt 1) { $mbs = ($kopierat - $f.B) / $sek / 1MB }
   $sista = ''
-  if ($Logg -ne '' -and (Test-Path $Logg)) { $sista = (Get-Content $Logg -Tail 1 -ErrorAction SilentlyContinue) -replace '\s+', ' ' }
+  $mapp = ''
+  $fil = ''
+  if ($Logg -ne '' -and (Test-Path $Logg)) { $sista = (Get-Content $Logg -Tail 1 -ErrorAction SilentlyContinue) -replace '\s+', ' '
+    $rader = Get-Content $Logg -Tail 300 -ErrorAction SilentlyContinue
+    foreach ($r in $rader) {
+      if ($r -match '[A-Za-z]:\\.*\\\s*$') { $mapp = ($r -replace '^\s*\d*\s*', '').Trim() }
+      elseif ($r -match '^\s+(New File|Newer|Older|Changed|Modified)\s+(.+)$') { $fil = $Matches[2].Trim() }
+    }
+  }
 
   Clear-Host
-  Write-Host "Kopiering till ${Disk}:   $(Get-Date -Format 'HH:mm:ss')"
+  $rubrik = "Kopiering till ${Disk}:"
+  if ($Titel -ne '') { $rubrik = $Titel }
+  Write-Host "$rubrik   $(Get-Date -Format 'HH:mm:ss')"
   Write-Host ""
   if ($total -gt 0) {
     $pct = 100 * $kopierat / $total
@@ -64,6 +76,8 @@ while ($true) {
     Write-Host ("Aterstar : ca {0} h {1} min  (uppskattning)" -f [int]$eta.TotalHours, $eta.Minutes)
   }
   if ($mbs -lt 0.5) { Write-Host "OBS: ingen okning just nu. Kan vara en stor fil som skrivs, eller att kopieringen stannat." }
+  if ($mapp -ne '') { Write-Host ""; Write-Host "Mapp nu  : $mapp" }
+  if ($fil -ne '') { Write-Host "Fil nu   : $fil" }
   if ($sista -ne '') { Write-Host ""; Write-Host "Senaste rad i loggen: $sista" }
   Write-Host "(Ctrl+C avslutar visningen. Kopieringen fortsatter.)"
   Start-Sleep 5
