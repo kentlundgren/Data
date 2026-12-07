@@ -21,6 +21,7 @@
 
   Historik:
     2026-12-06  Version 1.0: sidan skapades.
+    UPPDATERING 2026-12-07: slutrutan visas som skärmbild (Bild 1), övriga bilder numrerade 2 och 3. Version 3.4.
     UPPDATERING 2026-12-07: Bild 1 är infälld från början och stängs med ett kryss. Version 3.3.
     UPPDATERING 2026-12-07: starta A-dag för hand, förlopp i procent (a_dag.ps1 1.1). Version 3.2.
     UPPDATERING 2026-12-07: Schemaläggaren med Bild 1 och Tabell 7 (jämfört med agentiska flöden). Version 3.1.
@@ -391,21 +392,16 @@
 
       <h3 id="a-dag-visning" class="sub">Så ser en lyckad A-dag ut</h3>
       <p>
-        A-dag körs en gång om dagen i ett enda fönster. Medan den kör visas tid och antal kopierade filer. Därefter kommer en slutruta
+        A-dag körs en gång om dagen i ett enda fönster. Medan den kör visas förloppet i procent, tid och antal kopierade filer. Därefter kommer en slutruta
         som ligger kvar tills den stängs. <strong>Grön rubrik betyder att allt stämmer.</strong> Röd rubrik betyder att något gick fel, och orsaken står i rutan.
       </p>
-      <p class="tabell-rubrik" id="slutruta"><strong>Slutrutan.</strong> Uppställd med siffrorna från 7 december 2026, då inget var nytt <a class="tabell-ankare" href="#slutruta" aria-label="Länk till slutrutan">#</a></p>
-<pre class="kommando"><code><span style="background:#22c55e;color:#000"> A-DAG LYCKADES </span>
-
-                   Källan       Backupen
-Filer             340 196        340 196
-Storlek           69,1 GB        69,1 GB
-
-Nytt eller ändrat i dag : 0 filer
-Misslyckade             : 0</code></pre>
+      <figure class="bild" id="slutruta">
+        <figcaption><strong>Bild 1.</strong> Slutrutan efter den första schemalagda körningen, 7 december 2026: inget var nytt och allt stämde <a class="tabell-ankare" href="#slutruta" aria-label="Länk till Bild 1">#</a></figcaption>
+        <img src="a-dag_slutruta.png" alt="Grön rubrik A-DAG LYCKADES 7 december 18:09. 340 196 filer och 69,1 GB i både källan och backupen, 0 nya eller ändrade, 0 misslyckade, 9 minuter" loading="lazy" />
+      </figure>
       <p>
         <strong>Tid, mätt 2026-12-07:</strong> den första körningen, där allt kopierades, tog 1 timme 28 minuter. Två körningar därefter, då
-        inget var nytt, tog drygt 4 och ungefär 15 minuter med kontrollräkningen. Tiden beror på vad datorn och diskarna gör samtidigt.
+        inget var nytt, tog drygt 4 och ungefär 15 minuter med kontrollräkningen. Den första schemalagda körningen, klockan 18.00 samma dag, tog 9 minuter. Tiden beror på vad datorn och diskarna gör samtidigt.
       </p>
       <p>
         <strong>Varför kan det gå långsamt vid många små filer?</strong> För varje fil ska Windows öppna, skapa och stänga en fil, och en hårddisk
@@ -424,7 +420,7 @@ Misslyckade             : 0</code></pre>
         <li>Leta upp aktiviteten i listan. Dubbelklicka för att se inställningarna, och stäng med Avbryt om inget ska ändras.</li>
       </ol>
       <figure class="bild" id="bild-schemalaggaren">
-        <figcaption><strong>Bild 1.</strong> Aktiviteten Backup A-dag i Schemaläggaren, klockan 18.00 varje dag <a class="tabell-ankare" href="#bild-schemalaggaren" aria-label="Länk till Bild 1">#</a></figcaption>
+        <figcaption><strong>Bild 2.</strong> Aktiviteten Backup A-dag i Schemaläggaren, klockan 18.00 varje dag <a class="tabell-ankare" href="#bild-schemalaggaren" aria-label="Länk till Bild 2">#</a></figcaption>
         <details class="falla">
           <summary><span class="visa">Visa bilden</span><span class="dolj">Dölj bilden</span></summary>
           <button type="button" class="stang-bild" aria-label="Stäng bilden">✕ Stäng</button>
@@ -571,7 +567,7 @@ Misslyckade             : 0</code></pre>
 <pre class="kommando"><code>powershell -ExecutionPolicy Bypass -File "$HOME\Downloads\kopieringsstatus.ps1" -Disk E -TotalGiB 700 -Logg "E:\kopia.log"</code></pre>
           <figure class="bild" id="bild-kopieringsstatus">
             <img src="kopieringsstatus_exempel.png" alt="PowerShell-fönster som visar en förloppsstapel på 14,2 procent, 100,7 GiB kopierat av 708,5 GiB, hastighet 34,5 MB/s, återstående tid ca 5 timmar och 1 minut, och senaste raden i loggen" width="520">
-            <figcaption><strong>Bild 2.</strong> Så ser skriptet ut under en pågående kopiering (en stor fotosamling, klockan 20:30): 14,2 %, 100,7 GiB av 708,5 GiB, 34,5 MB/s och ungefär 5 timmar kvar. Återstående tid är en uppskattning från den senaste halvminutens fart.</figcaption>
+            <figcaption><strong>Bild 3.</strong> Så ser skriptet ut under en pågående kopiering (en stor fotosamling, klockan 20:30): 14,2 %, 100,7 GiB av 708,5 GiB, 34,5 MB/s och ungefär 5 timmar kvar. Återstående tid är en uppskattning från den senaste halvminutens fart.</figcaption>
           </figure>
           Utan <code>-TotalGiB</code> visas bara kopierad mängd och fart. Kopierat räknas från när du startar skriptet. Kopierade du redan innan, lägg till <code>-BaselineGiB</code> med det upptagna utrymmet på den nya disken före kopieringen. Ctrl+C avslutar visningen, kopieringen fortsätter.</li>
         <li><strong>Moment 9. Avbröts det? Kör samma kommando igen.</strong> Vad det är: återupptagning. Kommandot kopierar då bara det som saknas.</li>
@@ -692,7 +688,7 @@ Misslyckade             : 0</code></pre>
 
   <!-- Sidfot (sidram): bara versionsraden. Höj versionen och datumet vid varje ändring av sidan. -->
   <footer class="site-footer">
-    <p class="versionsrad">Version 3.3 · 2026-12-07 · Kent Lundgren</p>
+    <p class="versionsrad">Version 3.4 · 2026-12-07 · Kent Lundgren</p>
   </footer>
 
   <!-- Hörn (sidram): GitHub nere till vänster, teknik nere till höger -->

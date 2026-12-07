@@ -13,6 +13,7 @@
 
   Historik:
     2026-12-06  Version 1.0: skapad.
+    UPPDATERING 2026-12-07: ingen kodändring. Version 3.4 (delas med index.html).
     UPPDATERING 2026-12-07: stäng och öppna infällbara bilder. Version 3.3 (delas med index.html).
     UPPDATERING 2026-12-07: ingen kodändring. Version 3.2 (delas med index.html).
     UPPDATERING 2026-12-07: ingen kodändring. Version 3.1 (delas med index.html).
