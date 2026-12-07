@@ -1,5 +1,5 @@
 ﻿# a_dag.ps1 - rutin A-dag i ett enda fönster: förlopp medan den kör, och en tydlig slutruta.
-# Version 1.1 - 2026-12-07 - Kent Lundgren
+# Version 1.2 - 2026-12-07 - Kent Lundgren
 # Sparad som UTF-8 med BOM, så att PowerShell 5.1 läser å, ä och ö rätt.
 #
 # Kopierar nytt och ändrat från -Kalla till <backupdisk>\Backup_av_dokument\aktuell. Inget raderas (ingen /MIR)
@@ -13,12 +13,14 @@ param(
   [switch]$IngenPaus      # för test: vänta inte på Enter
 )
 
-$Host.UI.RawUI.WindowTitle = 'A-dag'
+$Version = '1.2'   # höjs tillsammans med versionsraden överst
+$Host.UI.RawUI.WindowTitle = "A-dag $Version"
 
 function Avsluta([string]$Rubrik, [string]$Farg, [string[]]$Rader, [int]$Kod) {
   Clear-Host
   Write-Host ""
   Write-Host ("  {0}   {1}  " -f $Rubrik, (Get-Date -Format 'd MMMM HH:mm')) -ForegroundColor Black -BackgroundColor $Farg
+  Write-Host "  a_dag.ps1 version $Version" -ForegroundColor DarkGray
   Write-Host ""
   foreach ($r in $Rader) { Write-Host "  $r" }
   Write-Host ""
@@ -75,7 +77,7 @@ while (-not $p.HasExited) {
   }
   Clear-Host
   Write-Host ""
-  Write-Host "  A-DAG PÅGÅR   daglig backup av nytt och ändrat" -ForegroundColor Cyan
+  Write-Host "  A-DAG PÅGÅR   daglig backup av nytt och ändrat   (version $Version)" -ForegroundColor Cyan
   Write-Host "  Från $Kalla"
   Write-Host "  Till $Mal"
   Write-Host ""
