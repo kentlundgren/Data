@@ -31,6 +31,7 @@ Var och en har sin egen förhandsbild.
 | [a-dag_visning_exempel.png](https://kentlundgren.github.io/Data/backup/a-dag_visning_exempel.png) | Statusvisningen under rutin A-dag, med de egna sökvägarna dolda (Bild 1 på sidan) |
 | [og/](https://github.com/kentlundgren/Data/tree/main/backup/og) | De fyra delningsbilderna |
 | [a-dag/](https://kentlundgren.github.io/Data/backup/a-dag/), [a-full/](https://kentlundgren.github.io/Data/backup/a-full/), [b-disk/](https://kentlundgren.github.io/Data/backup/b-disk/), [rutiner/](https://kentlundgren.github.io/Data/backup/rutiner/) | Delningssidor med egen förhandsbild, skickar vidare till rätt avsnitt på huvudsidan |
+| [a-dag_klar_exempel.png](https://kentlundgren.github.io/Data/backup/a-dag_klar_exempel.png) | Robocopys sammanfattning när A-dag är klar |
 | [sammanstallning.ps1](https://github.com/kentlundgren/Data/blob/main/backup/sammanstallning.ps1) | Räknar filer, mappar och byte i källa och backup efter A-dag och A-full och sparar resultatet |
 | [val-av-backupdisk_261206.md](https://github.com/kentlundgren/Data/blob/main/backup/val-av-backupdisk_261206.md) | Den längre texten bakom sidan: SSD mot hårddisk, Data Rescue Service, vad man gör när en disk krånglar, och källor |
 

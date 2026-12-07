@@ -1,7 +1,7 @@
 @echo off
 rem ============================================================
 rem  backup_A_dag.cmd  -  Rutin A-dag: daglig backup av nytt och andrat.
-rem  Version 1.0 - 2026-12-07 - Kent Lundgren
+rem  Version 1.1 - 2026-12-07 - Kent Lundgren
 rem  Skriven utan a, a och o (bara ASCII).
 rem
 rem  Kopierar KALLA till <backupdisk>\Backup_av_dokument\aktuell. Samma mapp varje gang, sa bara nya
@@ -51,7 +51,10 @@ if /i "%~1"=="prova" (
   exit /b 0
 )
 if not exist "%BAS%\loggar\" mkdir "%BAS%\loggar"
-robocopy "%KALLA%" "%MAL%" /E /COPY:DAT /DCOPY:DT /R:1 /W:1 /NP /NDL /LOG+:"%BAS%\loggar\%DATUM%.log" /TEE
+powershell -NoProfile -Command "$v=Get-Volume -DriveLetter %DISK%; ((($v.Size-$v.SizeRemaining)/1GB).ToString([Globalization.CultureInfo]::InvariantCulture))+';0'" > "%MAL%_start.txt"
+if exist "%~dp0kopieringsstatus.ps1" start "A-dag status" powershell -NoExit -NoProfile -ExecutionPolicy Bypass -Command "Start-Sleep 3; & '%~dp0kopieringsstatus.ps1'"
+echo Kopierar. Foljs i fonstret "A-dag status". Stang inte det har fonstret.
+robocopy "%KALLA%" "%MAL%" /E /COPY:DAT /DCOPY:DT /R:1 /W:1 /NP /NDL /LOG+:"%BAS%\loggar\%DATUM%.log"
 set KOD=%errorlevel%
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0sammanstallning.ps1" -Kalla "%KALLA%" -Mal "%MAL%" -Aktuell
 if %KOD% GEQ 8 (

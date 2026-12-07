@@ -1,5 +1,6 @@
 # kopieringsstatus.ps1 - visar hur en kopiering (till exempel med robocopy) gar, i ett PowerShell-fonster.
-# Version 1.7 - 2026-12-07 - Kent Lundgren
+# Version 1.8 - 2026-12-07 - Kent Lundgren
+# UPPDATERING 2026-12-07: kontrollrakningar visas som kontrollrakning, inte som annan kopiering.
 # UPPDATERING 2026-12-07: utan -Disk tas allt fran den kopiering som pagar. Versionen visas overst i fonstret.
 # UPPDATERING 2026-12-07: egen forklaring for manga sma filer, svenska tecken ur loggen ratt.
 # UPPDATERING 2026-12-07: rutinnamnen A-dag, A-full och B-disk.
@@ -33,7 +34,7 @@ param(
   [string]$Titel = ''
 )
 
-$VERSION = '1.7'
+$VERSION = '1.8'
 $VERSIONSDATUM = '2026-12-07'
 
 # Utan -Disk: hamta mal-disk, logg och startvarden fran den robocopy som kors.
@@ -96,7 +97,10 @@ while ($true) {
   $o = [char]0x00F6
   $aa = [char]0x00E5
   $rc = @(Get-CimInstance Win32_Process -Filter "Name='robocopy.exe'" -ErrorAction SilentlyContinue)
-  if ($rc.Count -eq 0) { Write-Host "INGEN kopiering kors just nu (klar eller stoppad)." -ForegroundColor Yellow }
+  $kontroll = @($rc | Where-Object { $_.CommandLine -match '\s/L(\s|$)' })
+  $rc = @($rc | Where-Object { $_.CommandLine -notmatch '\s/L(\s|$)' })
+  if ($kontroll.Count -gt 0) { Write-Host "KONTROLLR${a}KNING p${aa}g${aa}r (inget kopieras)." -ForegroundColor Cyan }
+  if ($rc.Count -eq 0 -and $kontroll.Count -eq 0) { Write-Host "INGEN kopiering k${o}rs just nu (klar eller stoppad)." -ForegroundColor Yellow }
   foreach ($p in $rc) {
     if ($p.CommandLine -match 'robocopy(\.exe)?"?\s+("[^"]+"|\S+)\s+("[^"]+"|\S+)') {
       $fran = $Matches[2].Trim('"')

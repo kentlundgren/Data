@@ -21,6 +21,7 @@
 
   Historik:
     2026-12-06  Version 1.0: sidan skapades.
+    UPPDATERING 2026-12-07: A-dag klar: utfall, mätta tider och bild av slutsammanfattningen. Version 2.8.
     UPPDATERING 2026-12-07: delningslänken för rutinerna leder till #rutiner. Version 2.7.
     UPPDATERING 2026-12-07: delningsbilder (Open Graph) och avsnittet #dela. Version 2.6.
     UPPDATERING 2026-12-07: Bild 1 (A-dag-visningen), förklaring av farten och tidsåtgång. Version 2.5.
@@ -403,8 +404,15 @@
         <li><strong>Genomgång av mappar.</strong> Robocopy jämför källan med det som redan finns och hoppar över oförändrade filer. Då skrivs ingenting.</li>
       </ul>
       <p>
-        <strong>Tidsåtgång, mätt 2026-12-07:</strong> den första körningen, där allt kopieras, hade efter 35 minuter tagit 141 540 av 340 196 filer,
-        ungefär 67 filer i sekunden. Räknat på det tar den ungefär 85 minuter. <span id="tid-daglig">Tiden för en vanlig daglig körning är inte mätt än.</span>
+        <strong>Tidsåtgång, mätt 2026-12-07:</strong> <span id="tid-daglig">Den första körningen blev klar på 1 timme 28 minuter. Körningen direkt efteråt, då inget var nytt, tog 3 minuter 28 sekunder för kopieringssteget och drygt 4 minuter med kontrollräkningen.</span>
+      </p>
+      <p>
+        <strong>När körningen är klar</strong> skriver robocopy en sammanfattning.
+        <span class="visa-bild">
+          <button type="button">Visa hur den ser ut</button>
+          <span class="visa-bild-ruta"><img src="a-dag_klar_exempel.png" alt="Robocopys sammanfattning: 340 196 filer kopierade, 0 misslyckade, tid 1 timme 27 minuter" loading="lazy" /></span>
+        </span>
+        Raden <code>FAILED</code> ska visa 0. <code>Copied</code> är det som kopierades och <code>Skipped</code> det som redan fanns.
       </p>
 
       <h3 id="schemalagg" class="sub">Så körs A-dag automatiskt</h3>
@@ -455,7 +463,7 @@
             <tr><td>Foto_mobilen</td><td>B-disk</td><td>16 788</td><td>16 788</td><td>150,0 GB</td><td>Stämmer</td></tr>
             <tr><td>Musik</td><td>B-disk</td><td>2 518</td><td>2 518</td><td>8,4 GB</td><td>Stämmer</td></tr>
             <tr><td>Musik_sjöstugan</td><td>B-disk</td><td>480</td><td>480</td><td>0,96 GB</td><td>Stämmer</td></tr>
-            <tr id="rad-dokument"><td>Våra egna dokument</td><td>A-dag</td><td>340 196</td><td>pågår</td><td>69,1 GB</td><td>Kopieringen pågår</td></tr>
+            <tr id="rad-dokument"><td>Våra egna dokument</td><td>A-dag</td><td>340 196</td><td>340 196</td><td>69,1 GB</td><td>Stämmer</td></tr>
           </tbody>
         </table>
       </div>
@@ -648,7 +656,7 @@
 
   <!-- Sidfot (sidram): bara versionsraden. Höj versionen och datumet vid varje ändring av sidan. -->
   <footer class="site-footer">
-    <p class="versionsrad">Version 2.7 · 2026-12-07 · Kent Lundgren</p>
+    <p class="versionsrad">Version 2.8 · 2026-12-07 · Kent Lundgren</p>
   </footer>
 
   <!-- Hörn (sidram): GitHub nere till vänster, teknik nere till höger -->

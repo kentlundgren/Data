@@ -27,8 +27,9 @@ Källa mot Toshiba. Sidan: https://kentlundgren.github.io/Data/backup/#utfall_26
 | Foto_mobilen | B-disk | 16 788 | 16 788 | 150,0 GB | stämmer |
 | Musik | B-disk | 2 518 | 2 518 | 8,4 GB | stämmer |
 | Musik_sjöstugan | B-disk | 480 | 480 | 0,96 GB | stämmer |
-| Våra egna dokument | A-dag | 340 196 | pågår | 69,1 GB | pågår |
+| Våra egna dokument | A-dag | 340 196 | 340 196 | 69,1 GB | stämmer |
 
+- A-dag mätt: första körningen 1 h 28 min, en körning utan nyheter drygt 4 min.
 - Fotomapparna ovan är de primära fotona. Nya foton (mobiler med mera) har ingen backuprutin än: Kent återkommer.
 - Ny musik strömmas, så musikmapparna är ett avslutat digitaliserat arkiv som ska bevaras.
 
