@@ -16,6 +16,7 @@ Hur man väljer en extern disk för backup: SSD eller hårddisk (HDD), 2 TB elle
 | [backup_14dagar.cmd](https://github.com/kentlundgren/Data/blob/main/backup/backup_14dagar.cmd) | Rutin A: kopierar en dokumentmapp till en datummapp på backupdisken. Raden `set "KALLA=…"` ändras till den egna mappen |
 | [kopiera_disk.cmd](https://github.com/kentlundgren/Data/blob/main/backup/kopiera_disk.cmd) | Rutin B: kopierar en hel disk till en mapp på en annan disk |
 | [.gitattributes](https://github.com/kentlundgren/Data/blob/main/backup/.gitattributes) | Ger `.cmd`-filerna Windows radslut |
+| [sammanstallning.ps1](https://github.com/kentlundgren/Data/blob/main/backup/sammanstallning.ps1) | Räknar filer, mappar och byte i källa och backup efter rutin A och sparar resultatet |
 | [val-av-backupdisk_261206.md](https://github.com/kentlundgren/Data/blob/main/backup/val-av-backupdisk_261206.md) | Den längre texten bakom sidan: SSD mot hårddisk, Data Rescue Service, vad man gör när en disk krånglar, och källor |
 
 ## Att tänka på

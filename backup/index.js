@@ -13,6 +13,7 @@
 
   Historik:
     2026-12-06  Version 1.0: skapad.
+    UPPDATERING 2026-12-07: ingen kodändring. Version 2.2 (delas med index.html).
     UPPDATERING 2026-12-07: ingen kodändring. Version 2.1 (delas med index.html).
     UPPDATERING 2026-12-07: ingen kodändring. Version 2.0 (delas med index.html).
     UPPDATERING 2026-12-06: ingen kodändring. Version 1.9 (delas med index.html).

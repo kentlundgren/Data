@@ -21,6 +21,7 @@
 
   Historik:
     2026-12-06  Version 1.0: sidan skapades.
+    UPPDATERING 2026-12-07: avsnitt #sammanstallning. Version 2.2.
     UPPDATERING 2026-12-07: .cmd-filer i Tabell 5, avsnitt #cmd-filer, ett ankare i rubriken. Version 2.1.
     UPPDATERING 2026-12-07: nytt avsnitt #rutiner med Tabell 5 (rutin A och B). Version 2.0.
     UPPDATERING 2026-12-06: nytt moment 7 (kontrollera att det som kopieras är synligt), moment 1–10. Version 1.9.
@@ -354,6 +355,16 @@
       </div>
       <p><strong>Ordningen när en disk krånglar:</strong> rutin B först, så att det som finns på den dåliga disken räddas, och därefter rutin A.</p>
 
+      <h3 id="sammanstallning" class="sub">Sammanställning efter rutin A</h3>
+      <p>
+        Efter kopieringen räknar <code>backup_14dagar.cmd</code> filer, mappar och storlek i både källan och backupen, och skriver
+        om de stämmer överens. Resultatet sparas i <code>ÅÅMMDD_sammanstallning.txt</code> och som en rad i
+        <code>sammanstallningar.csv</code> på backupdisken. Det görs av
+        <a href="https://github.com/kentlundgren/Data/blob/main/backup/sammanstallning.ps1" target="_blank" rel="noopener">sammanstallning.ps1</a>,
+        som ska ligga i samma mapp som <code>.cmd</code>-filen. Lika antal och lika många byte betyder att allt har kommit med,
+        men filernas innehåll jämförs inte.
+      </p>
+
       <h3 id="cmd-filer" class="sub">Vad är en .cmd-fil?</h3>
       <p>
         En <code>.cmd</code>-fil är en vanlig textfil med kommandon, ett per rad, som Windows kör uppifrån och ned. Namnet kommer av
@@ -533,7 +544,7 @@
 
   <!-- Sidfot (sidram): bara versionsraden. Höj versionen och datumet vid varje ändring av sidan. -->
   <footer class="site-footer">
-    <p class="versionsrad">Version 2.1 · 2026-12-07 · Kent Lundgren</p>
+    <p class="versionsrad">Version 2.2 · 2026-12-07 · Kent Lundgren</p>
   </footer>
 
   <!-- Hörn (sidram): GitHub nere till vänster, teknik nere till höger -->
