@@ -21,6 +21,7 @@
 
   Historik:
     2026-12-06  Version 1.0: sidan skapades.
+    UPPDATERING 2026-12-07: nytt avsnitt #rutiner med Tabell 5 (rutin A och B). Version 2.0.
     UPPDATERING 2026-12-06: nytt moment 7 (kontrollera att det som kopieras är synligt), moment 1–10. Version 1.9.
     UPPDATERING 2026-12-06: moment 7: målmappen kan bli dold och system vid kopiering av en hel disk (/DCOPY:DAT). Version 1.8.
     UPPDATERING 2026-12-06: Bild 1 (kopieringsstatus_exempel.png) i moment 7. Version 1.7.
@@ -325,6 +326,32 @@
       </p>
     </section>
 
+    <!-- 5b2. Mina två rutiner -->
+    <section class="card" aria-labelledby="rutiner">
+      <h2 id="rutiner">Mina två rutiner för kopiering och backup <a class="tabell-ankare" href="#rutiner" aria-label="Länk till avsnittet om rutinerna">#</a></h2>
+      <p>
+        Jag har två rutiner. Den ena är den vanliga säkerhetskopian, den andra används när en hel disk ska räddas eller flyttas.
+      </p>
+      <p class="tabell-rubrik" id="tabell-5"><strong>Tabell 5.</strong> Rutin A och rutin B <a class="tabell-ankare" href="#tabell-5" aria-label="Länk till Tabell 5">#</a></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th></th><th>Rutin A: normal backup (var 14:e dag)</th><th>Rutin B: rädda en hel disk</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Källa</th><td>Mappen med de egna dokumenten på den primära disken (D:)</td><td>Hela den gamla disken (F:, NyElements)</td></tr>
+            <tr><th scope="row">Mål</th><td><code>Backup_av_dokument\ÅÅMMDD</code> (ny datummapp varje gång)</td><td><code>E:\FranNyElement</code></td></tr>
+            <tr><th scope="row">Undantag</th><td>Inga</td><td>De gamla datummapparna 260619, 260702, 260802 och 260913</td></tr>
+            <tr><th scope="row">Hur ofta</th><td>Var 14:e dag</td><td>En gång</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">
+        Rutin B visar räddningen av min krånglande disk i december 2026. Hur kopieringen görs står i
+        <a href="#kopiera">Så kopierar du en hel disk till en ny</a>.
+      </p>
+    </section>
+
     <!-- 5c. Så kopierar du en hel disk -->
     <section class="card" aria-labelledby="kopiera">
       <h2 id="kopiera">Så kopierar du en hel disk till en ny</h2>
@@ -482,7 +509,7 @@
 
   <!-- Sidfot (sidram): bara versionsraden. Höj versionen och datumet vid varje ändring av sidan. -->
   <footer class="site-footer">
-    <p class="versionsrad">Version 1.9 · 2026-12-06 · Kent Lundgren</p>
+    <p class="versionsrad">Version 2.0 · 2026-12-07 · Kent Lundgren</p>
   </footer>
 
   <!-- Hörn (sidram): GitHub nere till vänster, teknik nere till höger -->
