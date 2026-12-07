@@ -1,5 +1,6 @@
 # kopieringsstatus.ps1 - visar hur en kopiering (till exempel med robocopy) gar, i ett PowerShell-fonster.
-# Version 1.3 - 2026-12-07 - Kent Lundgren
+# Version 1.4 - 2026-12-07 - Kent Lundgren
+# UPPDATERING 2026-12-07: visningen uppdateras var tionde sekund.
 # UPPDATERING 2026-12-07: skiljer pa "gar igenom mappar" (loggen vaxer, 0 MB/s) och att inget hander.
 # UPPDATERING 2026-12-07: visar om rutin A eller rutin B kors, och hur manga kopieringar som pagar.
 # UPPDATERING 2026-12-07: visar rubrik (-Titel) och vilken mapp och fil som kopieras just nu (hamtat ur loggen).
@@ -42,7 +43,7 @@ while ($true) {
   if ($kopierat -lt 0) { $kopierat = 0 }
   $nu = Get-Date
   $hist.Enqueue([pscustomobject]@{ T = $nu; B = $kopierat })
-  while ($hist.Count -gt 7) { [void]$hist.Dequeue() }
+  while ($hist.Count -gt 4) { [void]$hist.Dequeue() }
   $f = $hist.Peek()
   $sek = ($nu - $f.T).TotalSeconds
   $mbs = 0
@@ -110,5 +111,5 @@ while ($true) {
   if ($fil -ne '') { Write-Host "Fil nu   : $fil" }
   if ($sista -ne '') { Write-Host ""; Write-Host "Senaste rad i loggen: $sista" }
   Write-Host "(Ctrl+C avslutar visningen. Kopieringen fortsatter.)"
-  Start-Sleep 5
+  Start-Sleep 10
 }
