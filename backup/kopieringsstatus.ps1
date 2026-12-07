@@ -1,5 +1,6 @@
 # kopieringsstatus.ps1 - visar hur en kopiering (till exempel med robocopy) gar, i ett PowerShell-fonster.
-# Version 1.6 - 2026-12-07 - Kent Lundgren
+# Version 1.7 - 2026-12-07 - Kent Lundgren
+# UPPDATERING 2026-12-07: utan -Disk tas allt fran den kopiering som pagar. Versionen visas overst i fonstret.
 # UPPDATERING 2026-12-07: egen forklaring for manga sma filer, svenska tecken ur loggen ratt.
 # UPPDATERING 2026-12-07: rutinnamnen A-dag, A-full och B-disk.
 # UPPDATERING 2026-12-07: visningen uppdateras var tionde sekund.
@@ -25,13 +26,41 @@
 #   Hastighet = medel over de senaste ca 30 sekunderna. Aterstaende tid = kvarvarande mangd delat med den hastigheten.
 
 param(
-  [Parameter(Mandatory = $true)][string]$Disk,
+  [string]$Disk = '',
   [double]$TotalGiB = 0,
   [double]$BaselineGiB = -1,
   [string]$Logg = '',
   [string]$Titel = ''
 )
 
+$VERSION = '1.7'
+$VERSIONSDATUM = '2026-12-07'
+
+function Get-Byte([string]$Mapp) {
+  $ut = robocopy $Mapp "$env:TEMP\finns_inte_status" /E /L /BYTES /NFL /NDL /NJH /R:0 /W:0
+  foreach ($rad in $ut) { if ($rad -match '^\s*Bytes\s*:\s*(\d+)') { return [double]$Matches[1] } }
+  return 0
+}
+
+# Utan -Disk: hamta mal-disk, logg och (nar kallan ar en mapp) totalmangd fran den robocopy som kors.
+if ($Disk -eq '') {
+  $p = @(Get-CimInstance Win32_Process -Filter "Name='robocopy.exe'") | Select-Object -First 1
+  if (-not $p -or $p.CommandLine -notmatch 'robocopy(\.exe)?"?\s+("[^"]+"|\S+)\s+("[^"]+"|\S+)') {
+    Write-Host "Ingen kopiering kors just nu (visning version $VERSION)."
+    return
+  }
+  $fran = $Matches[2].Trim('"')
+  $till = $Matches[3].Trim('"')
+  $Disk = $till.Substring(0, 1)
+  if ($Logg -eq '' -and $p.CommandLine -match '/LOG\+?:("[^"]+"|\S+)') { $Logg = $Matches[1].Trim('"') }
+  if ($fran -notmatch '^[A-Za-z]:\\?$') {
+    Write-Host "Raknar hur mycket som finns i kallan och i backupen (kan ta nagon minut) ..."
+    $TotalGiB = (Get-Byte $fran) / 1GB
+    $finns = Get-Byte $till
+    $u = Get-Volume -DriveLetter $Disk
+    $BaselineGiB = [math]::Max([double]0, [double]($u.Size - $u.SizeRemaining - $finns)) / 1GB
+  }
+}
 $Disk = $Disk.TrimEnd(':')
 $v0 = Get-Volume -DriveLetter $Disk
 $baseline = if ($BaselineGiB -ge 0) { $BaselineGiB * 1GB } else { [double]($v0.Size - $v0.SizeRemaining) }
@@ -65,6 +94,7 @@ while ($true) {
   $rubrik = "Kopiering till ${Disk}:"
   if ($Titel -ne '') { $rubrik = $Titel }
   Write-Host "$rubrik   $(Get-Date -Format 'HH:mm:ss')"
+  Write-Host "Visning version $VERSION ($VERSIONSDATUM)" -ForegroundColor DarkGray
   Write-Host ""
 
   # Vilken rutin kors? Avgors av hur robocopy startades: hel disk som kalla = B-disk, mal aktuell = A-dag, datummapp = A-full.
