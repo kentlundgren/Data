@@ -13,6 +13,7 @@
 
   Historik:
     2026-12-06  Version 1.0: skapad.
+    UPPDATERING 2026-12-07: ingen kodändring. Version 2.7 (delas med index.html).
     UPPDATERING 2026-12-07: knappen "Kopiera länk" i avsnittet Dela sidan. Version 2.6 (delas med index.html).
     UPPDATERING 2026-12-07: ingen kodändring. Version 2.5 (delas med index.html).
     UPPDATERING 2026-12-07: ingen kodändring. Version 2.4 (delas med index.html).
