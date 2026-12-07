@@ -21,6 +21,7 @@
 
   Historik:
     2026-12-06  Version 1.0: sidan skapades.
+    UPPDATERING 2026-12-07: A-dag i ett fönster med grön eller röd slutruta. Version 2.9.
     UPPDATERING 2026-12-07: A-dag klar: utfall, mätta tider och bild av slutsammanfattningen. Version 2.8.
     UPPDATERING 2026-12-07: delningslänken för rutinerna leder till #rutiner. Version 2.7.
     UPPDATERING 2026-12-07: delningsbilder (Open Graph) och avsnittet #dela. Version 2.6.
@@ -32,7 +33,7 @@
     UPPDATERING 2026-12-07: nytt avsnitt #rutiner med Tabell 5 (rutin A och B). Version 2.0.
     UPPDATERING 2026-12-06: nytt moment 7 (kontrollera att det som kopieras är synligt), moment 1–10. Version 1.9.
     UPPDATERING 2026-12-06: moment 7: målmappen kan bli dold och system vid kopiering av en hel disk (/DCOPY:DAT). Version 1.8.
-    UPPDATERING 2026-12-06: Bild 2 (kopieringsstatus_exempel.png) i moment 7. Version 1.7.
+    UPPDATERING 2026-12-06: Bild 1 (kopieringsstatus_exempel.png) i moment 7. Version 1.7.
     UPPDATERING 2026-12-06: momentnumren i #kopiera är samma som listans siffror (moment 1–9). Version 1.6.
     UPPDATERING 2026-12-06: moment 7: nedladdningsbart statusskript (kopieringsstatus.ps1) och kommando att köra det. Version 1.5.
     UPPDATERING 2026-12-06: kopieringsguiden (#kopiera): hastighetskontroll i moment 4, viktigast först i moment 6, nytt moment 6b (följ kopieringen). Version 1.4.
@@ -384,43 +385,35 @@
         men filernas innehåll jämförs inte. I A-dag får backupen ha fler filer än källan, eftersom raderade filer ligger kvar. Där kontrolleras att inget i källan saknas.
       </p>
 
-      <h3 id="a-dag-visning" class="sub">Så visas A-dag medan den kör</h3>
-      <figure class="bild" id="bild-a-dag">
-        <figcaption><strong>Bild 1.</strong> Statusvisningen under rutin A-dag, 2026-12-07 <a class="tabell-ankare" href="#bild-a-dag" aria-label="Länk till Bild 1">#</a></figcaption>
-        <img src="a-dag_visning_exempel.png" alt="PowerShell-fönster: rutin A-dag, 42,2 procent, 29,2 av 69,1 GiB, 0,5 MB/s" style="max-width:100%;height:auto" />
-      </figure>
+      <h3 id="a-dag-visning" class="sub">Så ser en lyckad A-dag ut</h3>
       <p>
-        Överst står vilken rutin som körs (<a href="#rutiner">tabellen över rutinerna</a>), sedan från och till vilken mapp, hur stor andel
-        som är klar och farten. Sökvägarna till de egna mapparna är dolda i bilden.
+        A-dag körs en gång om dagen i ett enda fönster. Medan den kör visas tid och antal kopierade filer. Därefter kommer en slutruta
+        som ligger kvar tills den stängs. <strong>Grön rubrik betyder att allt stämmer.</strong> Röd rubrik betyder att något gick fel, och orsaken står i rutan.
+      </p>
+      <p class="tabell-rubrik" id="slutruta"><strong>Slutrutan.</strong> Uppställd med siffrorna från 7 december 2026, då inget var nytt <a class="tabell-ankare" href="#slutruta" aria-label="Länk till slutrutan">#</a></p>
+<pre class="kommando"><code><span style="background:#22c55e;color:#000"> A-DAG LYCKADES </span>
+
+                   Källan       Backupen
+Filer             340 196        340 196
+Storlek           69,1 GB        69,1 GB
+
+Nytt eller ändrat i dag : 0 filer
+Misslyckade             : 0</code></pre>
+      <p>
+        <strong>Tid, mätt 2026-12-07:</strong> den första körningen, där allt kopierades, tog 1 timme 28 minuter. Två körningar därefter, då
+        inget var nytt, tog drygt 4 och ungefär 15 minuter med kontrollräkningen. Tiden beror på vad datorn och diskarna gör samtidigt.
       </p>
       <p>
-        <strong>Varför går farten ner till nästan noll?</strong> MB/s mäter hur snabbt backupdisken fylls. Två saker gör den låg
-        utan att något är fel:
-      </p>
-      <ul>
-        <li><strong>Många små filer.</strong> Här kopierades filer på några hundra byte, till exempel programbibliotek i gamla webbprojekt.
-          För varje fil ska Windows öppna, skapa och stänga en fil, och en hårddisk måste flytta läshuvudet. Det tar tid per fil, nästan oavsett storlek.
-          Med stora filer, som foton och film, har jag sett drygt 30 MB/s.</li>
-        <li><strong>Genomgång av mappar.</strong> Robocopy jämför källan med det som redan finns och hoppar över oförändrade filer. Då skrivs ingenting.</li>
-      </ul>
-      <p>
-        <strong>Tidsåtgång, mätt 2026-12-07:</strong> <span id="tid-daglig">Den första körningen blev klar på 1 timme 28 minuter. Körningen direkt efteråt, då inget var nytt, tog 3 minuter 28 sekunder för kopieringssteget och drygt 4 minuter med kontrollräkningen.</span>
-      </p>
-      <p>
-        <strong>När körningen är klar</strong> skriver robocopy en sammanfattning.
-        <span class="visa-bild">
-          <button type="button">Visa hur den ser ut</button>
-          <span class="visa-bild-ruta"><img src="a-dag_klar_exempel.png" alt="Robocopys sammanfattning: 340 196 filer kopierade, 0 misslyckade, tid 1 timme 27 minuter" loading="lazy" /></span>
-        </span>
-        Raden <code>FAILED</code> ska visa 0. <code>Copied</code> är det som kopierades och <code>Skipped</code> det som redan fanns.
+        <strong>Varför kan det gå långsamt vid många små filer?</strong> För varje fil ska Windows öppna, skapa och stänga en fil, och en hårddisk
+        måste flytta läshuvudet. Det tar tid per fil, nästan oavsett storlek. Med stora filer, som foton, har jag sett drygt 30 MB/s.
       </p>
 
       <h3 id="schemalagg" class="sub">Så körs A-dag automatiskt</h3>
       <p>
-        Spara <code>backup_A_dag.cmd</code> och <code>sammanstallning.ps1</code> i samma mapp och ändra raderna <code>set "KALLA=…"</code> och
+        Spara <code>backup_A_dag.cmd</code>, <code>a_dag.ps1</code> och <code>sammanstallning.ps1</code> i samma mapp och ändra raderna <code>set "KALLA=…"</code> och
         <code>set "DISKNAMN=…"</code>. Öppna sedan Schemaläggaren i Windows, välj <em>Skapa enkel aktivitet</em>, ange <em>Dagligen</em> och en tid
         då datorn brukar vara på, välj <em>Starta ett program</em> och peka på <code>.cmd</code>-filen. Kryssa under aktivitetens inställningar i att
-        den ska köras så snart som möjligt om en start missats. Backupdisken måste vara inkopplad.
+        den ska köras så snart som möjligt om en start missats. Välj även att en ny instans får köras parallellt, så att ett slutfönster som står öppet inte hindrar nästa dags körning. Backupdisken måste vara inkopplad.
       </p>
 
       <h3 id="cmd-filer" class="sub">Vad är en .cmd-fil?</h3>
@@ -523,7 +516,7 @@
 <pre class="kommando"><code>powershell -ExecutionPolicy Bypass -File "$HOME\Downloads\kopieringsstatus.ps1" -Disk E -TotalGiB 700 -Logg "E:\kopia.log"</code></pre>
           <figure class="bild" id="bild-kopieringsstatus">
             <img src="kopieringsstatus_exempel.png" alt="PowerShell-fönster som visar en förloppsstapel på 14,2 procent, 100,7 GiB kopierat av 708,5 GiB, hastighet 34,5 MB/s, återstående tid ca 5 timmar och 1 minut, och senaste raden i loggen" width="520">
-            <figcaption><strong>Bild 2.</strong> Så ser skriptet ut under en pågående kopiering (en stor fotosamling, klockan 20:30): 14,2 %, 100,7 GiB av 708,5 GiB, 34,5 MB/s och ungefär 5 timmar kvar. Återstående tid är en uppskattning från den senaste halvminutens fart.</figcaption>
+            <figcaption><strong>Bild 1.</strong> Så ser skriptet ut under en pågående kopiering (en stor fotosamling, klockan 20:30): 14,2 %, 100,7 GiB av 708,5 GiB, 34,5 MB/s och ungefär 5 timmar kvar. Återstående tid är en uppskattning från den senaste halvminutens fart.</figcaption>
           </figure>
           Utan <code>-TotalGiB</code> visas bara kopierad mängd och fart. Kopierat räknas från när du startar skriptet. Kopierade du redan innan, lägg till <code>-BaselineGiB</code> med det upptagna utrymmet på den nya disken före kopieringen. Ctrl+C avslutar visningen, kopieringen fortsätter.</li>
         <li><strong>Moment 9. Avbröts det? Kör samma kommando igen.</strong> Vad det är: återupptagning. Kommandot kopierar då bara det som saknas.</li>
@@ -656,7 +649,7 @@
 
   <!-- Sidfot (sidram): bara versionsraden. Höj versionen och datumet vid varje ändring av sidan. -->
   <footer class="site-footer">
-    <p class="versionsrad">Version 2.8 · 2026-12-07 · Kent Lundgren</p>
+    <p class="versionsrad">Version 2.9 · 2026-12-07 · Kent Lundgren</p>
   </footer>
 
   <!-- Hörn (sidram): GitHub nere till vänster, teknik nere till höger -->

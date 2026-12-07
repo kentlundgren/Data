@@ -29,7 +29,7 @@ Källa mot Toshiba. Sidan: https://kentlundgren.github.io/Data/backup/#utfall_26
 | Musik_sjöstugan | B-disk | 480 | 480 | 0,96 GB | stämmer |
 | Våra egna dokument | A-dag | 340 196 | 340 196 | 69,1 GB | stämmer |
 
-- A-dag mätt: första körningen 1 h 28 min, en körning utan nyheter drygt 4 min.
+- A-dag mätt: första körningen 1 h 28 min, körningar utan nyheter 4 till 15 min.
 - Fotomapparna ovan är de primära fotona. Nya foton (mobiler med mera) har ingen backuprutin än: Kent återkommer.
 - Ny musik strömmas, så musikmapparna är ett avslutat digitaliserat arkiv som ska bevaras.
 
@@ -43,6 +43,8 @@ Källa mot Toshiba. Sidan: https://kentlundgren.github.io/Data/backup/#utfall_26
 6. **Kontrollera varje prioriterad mapp:** antal filer, mappar och byte på källan och målet, sida vid sida, och spara tabellen. Redovisa misslyckade filer och allt som undantagits.
 
 ## Synlighet
+
+A-dag visas i ett enda fönster (`a_dag.ps1`) med grön eller röd slutruta. Starta inte extra körningar eller statusfönster utan att säga det först.
 
 Varje körning ska visa vilken rutin det är och lämna en sammanställning (antal filer och storlek).
 
