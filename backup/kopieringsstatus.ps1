@@ -1,5 +1,6 @@
 # kopieringsstatus.ps1 - visar hur en kopiering (till exempel med robocopy) gar, i ett PowerShell-fonster.
-# Version 1.5 - 2026-12-07 - Kent Lundgren
+# Version 1.6 - 2026-12-07 - Kent Lundgren
+# UPPDATERING 2026-12-07: egen forklaring for manga sma filer, svenska tecken ur loggen ratt.
 # UPPDATERING 2026-12-07: rutinnamnen A-dag, A-full och B-disk.
 # UPPDATERING 2026-12-07: visningen uppdateras var tionde sekund.
 # UPPDATERING 2026-12-07: skiljer pa "gar igenom mappar" (loggen vaxer, 0 MB/s) och att inget hander.
@@ -52,8 +53,8 @@ while ($true) {
   $sista = ''
   $mapp = ''
   $fil = ''
-  if ($Logg -ne '' -and (Test-Path $Logg)) { $sista = (Get-Content $Logg -Tail 1 -ErrorAction SilentlyContinue) -replace '\s+', ' '
-    $rader = Get-Content $Logg -Tail 300 -ErrorAction SilentlyContinue
+  if ($Logg -ne '' -and (Test-Path $Logg)) { $sista = (Get-Content $Logg -Encoding Oem -Tail 1 -ErrorAction SilentlyContinue) -replace '\s+', ' '
+    $rader = Get-Content $Logg -Encoding Oem -Tail 300 -ErrorAction SilentlyContinue
     foreach ($r in $rader) {
       if ($r -match '[A-Za-z]:\\.*\\\s*$') { $mapp = ($r -replace '^.*?(?=[A-Za-z]:\\)', '').Trim() }
       elseif ($r -match '^\s+(New File|Newer|Older|Changed|Modified)\s+(.+)$') { $fil = $Matches[2].Trim() }
@@ -69,6 +70,7 @@ while ($true) {
   # Vilken rutin kors? Avgors av hur robocopy startades: hel disk som kalla = B-disk, mal aktuell = A-dag, datummapp = A-full.
   $a = [char]0x00E4
   $o = [char]0x00F6
+  $aa = [char]0x00E5
   $rc = @(Get-CimInstance Win32_Process -Filter "Name='robocopy.exe'" -ErrorAction SilentlyContinue)
   if ($rc.Count -eq 0) { Write-Host "INGEN kopiering kors just nu (klar eller stoppad)." -ForegroundColor Yellow }
   foreach ($p in $rc) {
@@ -102,8 +104,10 @@ while ($true) {
   $loggNu = 0
   if ($Logg -ne '' -and (Test-Path $Logg)) { $loggNu = (Get-Item $Logg).Length }
   if ($mbs -lt 0.5) {
-    if ($loggForra -gt 0 -and $loggNu -gt $loggForra) {
-      Write-Host "ARBETAR: robocopy g${a}r igenom mappar. Filer som redan finns hoppas ${o}ver, d${a}rf${o}r 0 MB/s." -ForegroundColor Green
+    if ($sista -match 'New File|Newer') {
+      Write-Host "ARBETAR: kopierar m${aa}nga sm${aa} filer. Varje fil tar en stund att skapa, d${a}rf${o}r l${aa}g fart i MB/s." -ForegroundColor Green
+    } elseif ($loggForra -gt 0 -and $loggNu -gt $loggForra) {
+      Write-Host "ARBETAR: robocopy g${aa}r igenom mappar. Filer som redan finns hoppas ${o}ver, d${a}rf${o}r l${aa}g fart." -ForegroundColor Green
     } else {
       Write-Host "OBS: ingen okning just nu. Kan vara en stor fil som skrivs, eller att kopieringen stannat."
     }
